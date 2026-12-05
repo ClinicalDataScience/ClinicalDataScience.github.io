@@ -88,7 +88,7 @@ function toPub(e: Record<string, string>): Pub {
   if (line !== null && !(line >= 1 && line <= 3)) throw new Error(`publications.bib: entry ${e._key} has line = {${e.line}}; use 01, 02 or 03`);
   let venue = delatex(e.journal || e.booktitle || e.howpublished || e.publisher || '');
   if (!venue && e.archiveprefix) venue = `${delatex(e.archiveprefix)} preprint`;
-  if (!venue && /arxiv/i.test(e.url || '')) venue = 'arXiv preprint';
+  if (!venue && /arxiv/i.test(`${e.url || ''} ${e.doi || ''}`)) venue = 'arXiv preprint';
   return {
     key: e._key,
     type: e._type,

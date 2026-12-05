@@ -7,8 +7,7 @@ interface Props { line: CollectionEntry<'research'>; projects: CollectionEntry<'
 const { line, projects } = Astro.props;
 const d = line.data;
 const paper = d.key_paper ? byKey(d.key_paper) : undefined;
-const paperText = paper ? `${paper.title}, ${paper.venue} ${paper.year}` : d.key_paper;
-const paperHref = paper?.href;
+const label = paper ? `Key paper · ${paper.venue} ${paper.year}` : d.key_paper ? `Key paper · ${d.key_paper}` : null;
 ---
 <article class="rv">
   <span class="mono n">{lineNo(d.order)} · {d.label}</span>
@@ -17,9 +16,12 @@ const paperHref = paper?.href;
   <ul class="pj">
     {projects.map((p) => <li><a href={`/projects/${p.id}`}>{p.data.title} <i aria-hidden="true">→</i></a></li>)}
   </ul>
-  {paperText
-    ? (paperHref ? <a class="mono kp" href={paperHref}>Key paper · {paperText}</a> : <span class="mono kp">Key paper · {paperText}</span>)
-    : null}
+  {label && (
+    <div class="kp">
+      <span class="mono">{label}</span>
+      {paper && (paper.href ? <a href={paper.href}>{paper.title}</a> : <span>{paper.title}</span>)}
+    </div>
+  )}
 </article>
 <style>
   article { padding: 26px 0; border-bottom: 1px solid var(--rule); display: flex; flex-direction: column; gap: 10px; }
@@ -29,5 +31,8 @@ const paperHref = paper?.href;
   .pj { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 4px; font-weight: 500; }
   .pj i { font-style: normal; color: var(--g); display: inline-block; transition: transform .2s; }
   .pj a:hover i { transform: translateX(6px); }
-  .kp { font-size: 11px; color: var(--mute); padding-top: 10px; border-top: 1px solid var(--rule); text-transform: uppercase; }
+  .kp { padding-top: 10px; border-top: 1px solid var(--rule); display: flex; flex-direction: column; gap: 4px; }
+  .kp .mono { font-size: 11px; color: var(--mute); text-transform: uppercase; }
+  .kp a, .kp span:not(.mono) { font-size: 14px; color: var(--mute); line-height: 1.4; }
+  .kp a:hover { color: var(--g); }
 </style>

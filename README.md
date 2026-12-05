@@ -37,7 +37,7 @@ One or two sentences. The link is optional.
 
 The home page shows the five most recent items.
 
-**Add a publication.** Export the entry as BibTeX from your reference manager and paste it into `content/publications.bib`. Remove the `file` field (it holds a path on your computer) and the `abstract`. To show a paper under "Selected publications" on the home page, add `featured = {true}`. To tie it to a research line, add `line = {01}`, `{02}` or `{03}`. To list it as a key paper of a research line, put its BibTeX key in the line's `key_paper` field in `content/research/`; for a project, add the key to `key_papers` in the project file.
+**Add a publication.** The list covers papers from 2016 onward. Export the entry as BibTeX from your reference manager and paste it into `content/publications.bib`. Remove the `file` field (it holds a path on your computer; the checks fail while one is left) and the `abstract`. When a preprint is published, replace its entry with the journal version. To show a paper under "Selected publications" on the home page, add `featured = {true}`. To tie it to a research line, add `line = {01}`, `{02}` or `{03}`. To list it as a key paper of a research line, put its BibTeX key in the line's `key_paper` field in `content/research/`; for a project, add the key to `key_papers` in the project file.
 
 **Add or edit a project.** One file per project in `content/projects/`. The first paragraph is the teaser shown on the home page and in lists; each `##` heading starts a section of the project page. Link to another project with its file name, `[smartCCC](smartccc)`. Fields: `title`, `subtitle`, `featured` (one project is featured on the home page), `research_line` (1 to 3), `order`, `status`, `people` (file names in `content/team/`), `figure` (see below), optional `since`, `partners`, `funding`, `links`, `key_papers`. Add the project's file name to the `projects` list of its research line in `content/research/`.
 
@@ -89,6 +89,8 @@ The site goes live when Michael switches on GitHub Pages. Before that:
 
 - [ ] Impressum and Datenschutzerklärung: replace the placeholders on `/impressum` and `/datenschutz` with the text cleared by LMU Klinikum communications (`src/pages/impressum.astro`, `src/pages/datenschutz.astro`).
 - [ ] Resolve every open `verify` and `TODO` comment (listed by `npm run check:content`), including the smartCCC figures ("more than 60,000 patients", "about 6,500 lung cancer patients").
-- [ ] Mark featured publications and one key paper per research line in `content/publications.bib` and `content/research/`.
+- [ ] Mark further featured publications in `content/publications.bib` (autoPET III is featured).
+
+Not a launch blocker: key papers for research lines 01 and 03 are expected in Q1 2027. Until then their cards show no key paper.
 - [ ] Add the Google Scholar link and a contact address to `content/site.yml`, or leave them out.
 - [ ] Archive the previous Jekyll site of this repository (tag or branch) before the first push.
