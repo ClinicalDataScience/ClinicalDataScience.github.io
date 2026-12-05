@@ -6,14 +6,14 @@ research_line: 2
 order: 2
 status: active
 since: 2022
-people: [dexl, ingrisch]
+people: [dexl, jeblick, ingrisch]
 partners:
   - University Hospital Tübingen (Thomas Küstner)
   - PD Dr. Maurice Heimer, Department of Radiology, LMU University Hospital
   - Prof. Dr. Clemens Cyran, Department of Radiology, LMU University Hospital
 links:
   challenge: https://autopet.grand-challenge.org   # site of the first edition
-key_papers: []        # BibTeX keys: autoPET I (Nat Mach Intell 2024), autoPET II (J Nucl Med 2026), autoPET III (Med Image Anal, doi 10.1016/j.media.2026.104400), Heimer et al. (EJNMMI 2026)
+key_papers: [jeblickWholeBodyPsma2026]        # BibTeX keys: autoPET I (Nat Mach Intell 2024), autoPET II (J Nucl Med 2026), autoPET III (Med Image Anal, doi 10.1016/j.media.2026.104400), Heimer et al. (EJNMMI 2026)
 figure: cases
 ---
 An international challenge series on automated tumour lesion segmentation in whole-body PET/CT, held at MICCAI every year since 2022. We organise it together with University Hospital Tübingen. The datasets are public.

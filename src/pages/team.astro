@@ -2,6 +2,7 @@
 import Base from '../layouts/Base.astro';
 import SectionHead from '../components/SectionHead.astro';
 import TeamGrid from '../components/TeamGrid.astro';
+import ClinicalTile from '../components/ClinicalTile.astro';
 import { getTeam, getTopics, getCollaborators } from '../lib/data';
 
 const team = await getTeam();
@@ -9,6 +10,7 @@ const current = team.filter((p) => p.data.status === 'current');
 const alumni = team.filter((p) => p.data.status === 'alumni');
 const topics = await getTopics();
 const collaborators = await getCollaborators();
+const clinical = collaborators.filter((c) => c.data.group === 'clinical');
 const GROUPS = [
   { id: 'department', title: 'Department of Radiology, LMU University Hospital' },
   { id: 'lmu', title: 'LMU Munich and LMU University Hospital' },
@@ -22,9 +24,15 @@ const GROUPS = [
     <h1 class="rv">Team</h1>
   </section>
   <section class="sec w">
-    <SectionHead title="Current members" />
+    <SectionHead title="Core team" />
     <TeamGrid people={current} join={topics[0]?.data.type ?? null} />
   </section>
+  {clinical.length > 0 && (
+    <section class="sec w" id="clinical-partners">
+      <SectionHead title="Clinical partners" note="Department of Radiology, LMU University Hospital" />
+      <div class="cl">{clinical.map((c) => <ClinicalTile person={c} />)}</div>
+    </section>
+  )}
   {alumni.length > 0 && (
     <section class="sec w">
       <SectionHead title="Alumni" />
@@ -53,6 +61,7 @@ const GROUPS = [
   )}
 </Base>
 <style>
+  .cl { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 28px 24px; margin-top: 28px; }
   .cg { margin-top: 28px; }
   .cg h3 { margin: 0 0 4px; font-weight: 400; color: var(--mute); text-transform: uppercase; }
   .cg h3 a:hover { color: var(--g); }

@@ -1,5 +1,7 @@
 ---
 name: Sarah Schläger
-order: 5
-group: department
+order: 4
+group: clinical
+role: Radiologist
+projects: [nmd-segmentation]
 ---

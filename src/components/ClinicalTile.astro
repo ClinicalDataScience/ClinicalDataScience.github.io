@@ -1,0 +1,27 @@
+---
+// A clinician of the department who works with the group: name, role, and the projects they are part of.
+import type { CollectionEntry } from 'astro:content';
+import { getCollection } from 'astro:content';
+import { initials } from '../lib/text';
+interface Props { person: CollectionEntry<'collaborators'> }
+const { person } = Astro.props;
+const d = person.data;
+const all = await getCollection('projects');
+const projects = d.projects.map((r) => all.find((p) => p.id === r.id)!).filter(Boolean);
+const bare = d.name.replace(/^(Prof\.|PD|Dr\.)\s+/g, '').replace(/^(Dr\.|Prof\.)\s+/, '');
+---
+<div class="rv">
+  <span class="av" aria-hidden="true">{initials(bare)}</span>
+  {d.url ? <a href={d.url}><b>{d.name}</b> <i aria-hidden="true">↗</i></a> : <b>{d.name}</b>}
+  {d.role && <span>{d.role}</span>}
+  {projects.length > 0 && <span class="pj">{projects.map((p, i) => <>{i > 0 && ', '}<a href={`/projects/${p.id}`}>{p.data.title}</a></>)}</span>}
+</div>
+<style>
+  div { display: flex; flex-direction: column; gap: 4px; }
+  .av { width: 72px; height: 72px; border-radius: 50%; background: var(--soft); display: flex; align-items: center; justify-content: center; font-weight: 500; margin-bottom: 8px; }
+  b { font-weight: 600; line-height: 1.3; }
+  i { font-style: normal; color: var(--g); }
+  span:not(.av) { font-size: 14px; color: var(--mute); }
+  .pj a { color: var(--g); }
+  .pj a:hover { color: var(--ink); }
+</style>
