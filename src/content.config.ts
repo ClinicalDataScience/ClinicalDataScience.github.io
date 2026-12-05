@@ -56,6 +56,18 @@ const team = defineCollection({
   }),
 });
 
+const calls = defineCollection({
+  loader: md('calls'),
+  schema: z.object({
+    title: z.string(),
+    organisation: z.string(),
+    status: z.enum(['open', 'upcoming', 'closed']),
+    deadline: z.preprocess((v) => (v instanceof Date ? v.toISOString().slice(0, 10) : v), z.string().regex(/^\d{4}-\d{2}-\d{2}$/, 'deadline is YYYY-MM-DD')).optional(),
+    deadline_note: z.string().optional(),
+    url: z.string().url(),
+  }),
+});
+
 const collaborators = defineCollection({
   loader: md('collaborators'),
   schema: z.object({
@@ -87,4 +99,4 @@ const join = defineCollection({
   }),
 });
 
-export const collections = { research, projects, team, news, join, collaborators };
+export const collections = { research, projects, team, news, join, collaborators, calls };

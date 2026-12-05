@@ -25,7 +25,7 @@ Professor of Clinical Data Science in Radiology at LMU University Hospital Munic
 ## Roles
 
 - Scientific lead, [smartCCC](smartccc), Comprehensive Cancer Center München.
-- Co-speaker, BZKF Lighthouse *Image-guided Local Therapy* (since 2025).
+- Co-speaker, [BZKF Lighthouse *Local Therapies*](https://bzkf.de/f/forschung/leuchttuerme/lokale-therapien/), Bavarian Cancer Research Center (since 2025).
 - Co-organiser, [autoPET](autopet) challenge series at MICCAI (since 2022).
 - Steering committee, AI-HUB@LMU, representing the Medical Faculty (since 2024).
 - Scientific lead, MediKI; steering committee, CORE.

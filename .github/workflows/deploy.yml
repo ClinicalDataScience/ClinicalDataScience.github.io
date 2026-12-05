@@ -1,4 +1,4 @@
-# Builds the site and publishes it to GitHub Pages on every push to main.
+# Builds the site and publishes it to GitHub Pages on every push to main, and once a day.
 # Pages must be set to "GitHub Actions" under Settings > Pages.
 name: Deploy
 
@@ -6,6 +6,8 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+  schedule:
+    - cron: '15 4 * * *'   # daily rebuild, so PhD calls drop off after their deadline
 
 permissions:
   contents: read

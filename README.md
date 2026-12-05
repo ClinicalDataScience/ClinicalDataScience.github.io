@@ -53,6 +53,8 @@ The home page shows the five most recent items.
 
 **Post a thesis topic.** Create a file in `content/join/` and set `status: open`. Put the proposal PDF in `public/files/` and link it as `pdf: /files/<name>.pdf`. The `apply` field sets the subject of the application email. To close a topic, set `status: closed`; it disappears from the site and the file stays as a record.
 
+**List a PhD call.** One file per call in `content/calls/`: `title`, `organisation`, `status` (`open`, `upcoming` or `closed`), `url`, and for open calls `deadline` (YYYY-MM-DD) with an optional `deadline_note` such as `09:00 CET`. The text below the frontmatter is one or two sentences. Calls appear on the Join page; an open call disappears by itself after its deadline, because the site is rebuilt every night. When an upcoming call opens, set `status: open` and add the deadline and the link to the call.
+
 **Figures.** A content file names a figure; it never draws one. Use one of the names in `src/lib/figure-names.mjs` (`timelines`, `evidence`, `embeddings`, `cases`, `modelToData`, `sources`) or `null`. New figures are developed in `design/figures/` and shown in `design/gallery.html`; one ships to the site once it is approved and added to `src/lib/figure-names.mjs` and `src/lib/figures.ts`.
 
 ## How we review copy
@@ -82,7 +84,7 @@ If you work inside the LRZ Sync+Share folder, `node_modules/`, `dist/`, `.astro/
 ## Review and deployment
 
 - **Pull request.** Make your change on a branch and open a pull request. The **Check** workflow runs the content checks and the build. It deploys nothing. Michael reviews and merges.
-- **Push to `main`.** The **Deploy** workflow builds the site and publishes it to GitHub Pages. The new version is online one to two minutes later.
+- **Push to `main`.** The **Deploy** workflow builds the site and publishes it to GitHub Pages. The new version is online one to two minutes later. Deploy also runs every night, so calls past their deadline drop off.
 - **A failed run.** Open the Actions tab of the repository and click the red run. The step that failed shows the reason. The usual causes are a `%%` note left in `content/`, a frontmatter field with the wrong format (the message names the file and the field), or a link to a page that does not exist.
 - **Roll back.** Revert the commit on `main` (`git revert <commit>` and push, or "Revert" on the merged pull request). The Deploy workflow publishes the previous state. You can also rerun an older successful Deploy run from the Actions tab.
 

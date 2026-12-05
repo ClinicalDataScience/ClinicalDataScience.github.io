@@ -13,6 +13,7 @@ Voice: plain scientific English, declarative, no hype, no em-dashes.
 | `news/` | news item | date (YYYY-MM), link (optional) |
 | `team/` | person | name, role, order, status (current / alumni), photo (`null` until the shoot). Optional: email (the group leader's receives thesis applications), funding, hidden (`true` leaves the person out everywhere), links (orcid, scholar, website, github, linkedin). Text below the frontmatter makes a personal page at `/team/<file name>`, in `##` sections. |
 | `collaborators/` | collaborator (person or team) | name, order. Optional: affiliation, url |
+| `calls/` | external PhD call | title, organisation, status (open / upcoming / closed), url. Open calls: deadline (YYYY-MM-DD), optional deadline_note. Body: one or two sentences. Hidden after the deadline. |
 | `join/` | open topic | type, title, status (open / closed). Optional: project, tags, pdf (`/files/<name>.pdf`, file in `../public/files/`), apply (`'mailto (group leader), subject "..."'`, in quotes). Body: `##` sections. |
 | `publications.bib` | paper | BibTeX; add `featured = {true}` and `line = {01..03}` |
 

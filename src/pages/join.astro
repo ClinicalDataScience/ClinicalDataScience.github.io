@@ -4,7 +4,7 @@ import { render } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import SectionHead from '../components/SectionHead.astro';
 import { site } from '../lib/site';
-import { getTopics, getTeam } from '../lib/data';
+import { getTopics, getTeam, getCalls } from '../lib/data';
 
 const topics = await getTopics();
 const leader = (await getTeam()).find((p) => p.data.order === 1);
@@ -16,6 +16,8 @@ const items = await Promise.all(topics.map(async (t) => {
   return { t, Content, mail };
 }));
 const j = site.join;
+const calls = await Promise.all((await getCalls()).map(async (c) => ({ c, Content: (await render(c)).Content })));
+const fmt = (d: string) => new Date(d + 'T12:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
 ---
 <Base title="Join us" description={j.lead}>
   <section class="ph w">
@@ -44,6 +46,27 @@ const j = site.join;
     ))}
   </section>
 
+  {calls.length > 0 && (
+    <section class="sec w" id="phd-calls">
+      <SectionHead title="PhD calls" note={`${calls.length} listed`} />
+      {calls.map(({ c, Content }) => (
+        <article class="call rv" id={c.id}>
+          <div>
+            <p class="mono k">{c.data.organisation}</p>
+            <h3>{c.data.title}</h3>
+            <div class="prose"><Content /></div>
+          </div>
+          <aside class="side">
+            {c.data.status === 'open'
+              ? <a class="btn p" href={c.data.url}>Call and application <span aria-hidden="true">↗</span></a>
+              : <a class="btn" href={c.data.url}>{c.data.organisation.replace(/.*\((.*)\)$/, '$1')} website <span aria-hidden="true">↗</span></a>}
+            <p class="mono">{c.data.status === 'open' && c.data.deadline ? `Deadline ${fmt(c.data.deadline)}${c.data.deadline_note ? ', ' + c.data.deadline_note : ''}` : 'Call expected soon'}</p>
+          </aside>
+        </article>
+      ))}
+    </section>
+  )}
+
   {j.other_ways.length > 0 && (
     <section class="sec w">
       <SectionHead title="Other ways in" />
@@ -55,6 +78,10 @@ const j = site.join;
 </Base>
 <style>
   .none { color: var(--mute); }
+  .call { display: grid; grid-template-columns: minmax(0, 1fr) 280px; gap: 20px 64px; padding: 28px 0; border-bottom: 1px solid var(--rule); }
+  @media (max-width: 860px) { .call { grid-template-columns: 1fr; } }
+  .call .prose { margin-top: 12px; color: var(--mute); max-width: 640px; }
+  .call .prose :global(p) { font-size: 16px; }
   .topic { display: grid; grid-template-columns: minmax(0, 1fr) 280px; gap: 32px 64px; padding-top: 28px; }
   @media (max-width: 860px) { .topic { grid-template-columns: 1fr; } }
   .k { color: var(--g); margin: 0 0 12px; text-transform: uppercase; }
