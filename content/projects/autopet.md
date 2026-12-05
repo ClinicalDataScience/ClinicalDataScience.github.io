@@ -12,7 +12,7 @@ partners:
 links:
   challenge: https://autopet.grand-challenge.org   # site of the first edition
 key_papers: []        # BibTeX keys: autoPET I (Nat Mach Intell 2024), autoPET II (J Nucl Med 2026), autoPET III (Med Image Anal, doi 10.1016/j.media.2026.104400), Heimer et al. (EJNMMI 2026)
-figure: null
+figure: cases
 ---
 An international challenge series on automated tumour lesion segmentation in whole-body PET/CT, held at MICCAI every year since 2022. We organise it together with University Hospital Tübingen. The datasets are public.
 

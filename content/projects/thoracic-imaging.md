@@ -13,7 +13,7 @@ partners:
 links:
   preprint: https://arxiv.org/abs/2611.12817
 key_papers: []        # candidate: LUCQUE preprint (arXiv 2611.12817)
-figure: null
+figure: modelToData
 ---
 A subgroup led by Katharina Jeblick. It develops and tests AI for chest imaging together with thoracic radiology at LMU and the German Center for Lung Research (DZL).
 

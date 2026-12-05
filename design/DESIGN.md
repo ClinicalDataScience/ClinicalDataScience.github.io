@@ -42,7 +42,7 @@ Every figure is a module in `figures/` and appears in `gallery.html`.
 | `evidence` | refined from sketch I; approved 5 Dec 2026 | hero (wired into `index.html`) |
 | `embeddings` | refined from sketch L; approved 5 Dec 2026 | research line 02 as a whole, and the AI-BAY-HEALTH project |
 | `cases` | refined from sketch N; approved 5 Dec 2026 | autoPET project |
-| `modelToData` | refined from sketch P; approved 5 Dec 2026 | AI in thoracic imaging |
+| `modelToData` | refined from sketch P; approved 5 Dec 2026 | research line 03 and the thoracic imaging project |
 | `sources` | refined from sketch Q; approved 5 Dec 2026 | clinical agents project |
 | `r2Evidence` (I) | sketch; superseded by `evidence` | none |
 | `r2Byproduct` (J) | set aside (hero went to I) | none |

@@ -13,7 +13,7 @@ partners:
 links:
   partner: https://www.helmholtz-munich.de/en/newsroom/news-all/artikel/helmholtz-munich-launches-m1-clinical-ai-consultants-to-bring-ai-research-to-patient-care
 key_papers: []
-figure: null
+figure: sources
 ---
 Language models that read the patient record and prepare a case for the tumour board: a summary of the disease course, the response to treatment, the open questions. Everything runs inside the hospital.
 

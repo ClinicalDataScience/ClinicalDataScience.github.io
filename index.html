@@ -29,6 +29,14 @@
 .feat h2{font-size:clamp(30px,3.6vw,44px)}.feat .sub{margin:6px 0 0;font-size:20px;color:var(--mute)}
 .feat .t>p:last-child{margin:18px 0 0;color:var(--mute);max-width:600px}
 .fig2{position:relative;flex:1 1 100%;height:clamp(220px,26vw,300px)}
+.prj{margin-top:clamp(40px,5vw,64px)}
+.prj>p.mono{color:var(--mute);margin:0 0 14px}
+.prj article{display:flex;flex-wrap:wrap;gap:20px 48px;align-items:center;padding:28px 0;border-top:1px solid var(--rule)}
+.prj article:last-child{border-bottom:1px solid var(--rule)}
+.prj .t{flex:1 1 300px}.prj .f{position:relative;flex:2 1 560px;height:clamp(220px,22vw,260px)}
+.prj .f canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.prj .n{color:var(--g);margin:0 0 10px}.prj h3{margin:0;font-size:24px;font-weight:500;letter-spacing:-.015em;line-height:1.2}
+.prj .sub{margin:6px 0 0;color:var(--mute)}.prj .t>p:last-of-type{margin:12px 0 0;font-size:15px;color:var(--mute);max-width:440px}
 
 .two{display:flex;flex-wrap:wrap;gap:56px 64px}.two>div{flex:1 1 420px}
 .nw{display:grid;grid-template-columns:96px 1fr;gap:0 20px}
@@ -99,6 +107,50 @@
     <div class="a"><a class="btn p" href="#projects">Project page <span aria-hidden="true">→</span></a></div>
     <div class="fig2"><canvas data-figure="timelines" role="img" aria-label="Patient timelines with clinical events from several hospital systems, flowing into the smartCCC clinical data repository"></canvas></div>
   </div>
+  <!-- Copy below is pasted from content/projects/ (title, subtitle, first paragraph); each figure is the project's `figure:` field. -->
+  <div class="prj">
+    <p class="mono">MORE PROJECTS</p>
+    <article>
+      <div class="t">
+        <p class="mono n">02 · MULTIMODAL AI AND EVALUATION</p>
+        <h3>AI-BAY-HEALTH</h3>
+        <p class="sub">A Bavarian medical foundation model.</p>
+        <p>Eight Bavarian institutions build one model across imaging, pathology, omics, signals, text and records. Our subproject predicts survival in lung cancer from CT and radiology reports, built on smartCCC.</p>
+        <a class="more" href="#projects">Project page →</a>
+      </div>
+      <div class="f"><canvas data-figure="embeddings" role="img" aria-label="A CT slice and a radiology report each pass a frozen encoder. Together with age, sex and stage they flow into one survival model, compared against the clinical baseline."></canvas></div>
+    </article>
+    <article>
+      <div class="t">
+        <p class="mono n">02 · MULTIMODAL AI AND EVALUATION</p>
+        <h3>autoPET</h3>
+        <p class="sub">Lesion segmentation in whole-body PET/CT, tested across tracers and centres.</p>
+        <p>An international challenge series on automated tumour lesion segmentation in whole-body PET/CT, held at MICCAI every year since 2022. We organise it together with University Hospital Tübingen. The datasets are public.</p>
+        <a class="more" href="#projects">Project page →</a>
+      </div>
+      <div class="f"><canvas data-figure="cases" role="img" aria-label="PET/CT cases flow into several algorithms. A schematic plot shows one column per patient and one mark per algorithm: columns differ a lot, marks within a column sit close together."></canvas></div>
+    </article>
+    <article>
+      <div class="t">
+        <p class="mono n">02 · MULTIMODAL AI AND EVALUATION</p>
+        <h3>Clinical agents</h3>
+        <p class="sub">An LLM assistant for tumour board preparation, running inside the hospital.</p>
+        <p>Language models that read the patient record and prepare a case for the tumour board: a summary of the disease course, the response to treatment, the open questions. Everything runs inside the hospital.</p>
+        <a class="more" href="#projects">Project page →</a>
+      </div>
+      <div class="f"><canvas data-figure="sources" role="img" aria-label="A patient timeline with reports, CT, pathology and therapy. Below it a tumour board draft: each statement is linked to the event it comes from, and one statement without a source is marked."></canvas></div>
+    </article>
+    <article>
+      <div class="t">
+        <p class="mono n">03 · AI IN THORACIC IMAGING</p>
+        <h3>AI in thoracic imaging</h3>
+        <p class="sub">AI for chest imaging, with the German Center for Lung Research (DZL).</p>
+        <p>A subgroup led by Katharina Jeblick. It develops and tests AI for chest imaging together with thoracic radiology at LMU and the German Center for Lung Research (DZL).</p>
+        <a class="more" href="#projects">Project page →</a>
+      </div>
+      <div class="f"><canvas data-figure="modelToData" role="img" aria-label="A model enters a data platform that holds screening CTs of the chest. The images stay on the platform; only results leave."></canvas></div>
+    </article>
+  </div>
 </section>
 
 <section class="sec w two">
@@ -143,6 +195,10 @@
 <script src="design/figures/timelines.js"></script>
 <script src="design/figures/_sketch.js"></script>
 <script src="design/figures/evidence.js"></script>
+<script src="design/figures/embeddings.js"></script>
+<script src="design/figures/cases.js"></script>
+<script src="design/figures/model-to-data.js"></script>
+<script src="design/figures/sources.js"></script>
 <script>CDS.mountAll();</script>
 </body>
 </html>

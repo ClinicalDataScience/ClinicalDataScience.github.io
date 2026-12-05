@@ -15,7 +15,7 @@ links:
   project: https://ai-bay-health.github.io/ai-bay-health-site/
   thesis: /join#msc-ct-report-embeddings
 key_papers: []
-figure: null
+figure: embeddings
 ---
 Eight Bavarian institutions build one model across imaging, pathology, omics, signals, text and records. Our subproject predicts survival in lung cancer from CT and radiology reports, built on smartCCC.
 
