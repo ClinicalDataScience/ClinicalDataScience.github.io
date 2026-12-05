@@ -9,6 +9,8 @@ since: 2022
 people: [dexl, ingrisch]
 partners:
   - University Hospital Tübingen (Thomas Küstner)
+  - PD Dr. Maurice Heimer, Department of Radiology, LMU University Hospital
+  - Prof. Dr. Clemens Cyran, Department of Radiology, LMU University Hospital
 links:
   challenge: https://autopet.grand-challenge.org   # site of the first edition
 key_papers: []        # BibTeX keys: autoPET I (Nat Mach Intell 2024), autoPET II (J Nucl Med 2026), autoPET III (Med Image Anal, doi 10.1016/j.media.2026.104400), Heimer et al. (EJNMMI 2026)
