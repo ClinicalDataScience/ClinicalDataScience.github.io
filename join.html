@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Join us · Clinical Data Science</title>
+<!-- Prototype only: the Astro build self-hosts both fonts (GDPR). -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="design/site.css">
+<style>
+.ph{padding-top:clamp(40px,7vw,80px)}
+.ph p.mono{color:var(--g);margin:0 0 18px}
+.ph h1{margin:0;font-size:clamp(38px,5.4vw,64px);line-height:1.04;letter-spacing:-.035em;font-weight:500}
+.ph .lead{margin:24px 0 0;font-size:clamp(17px,1.6vw,20px);color:var(--mute);max-width:640px}
+
+.topic{display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:32px 64px;padding-top:28px}
+@media(max-width:860px){.topic{grid-template-columns:1fr}}
+.topic h3{margin:0;font-size:clamp(24px,2.6vw,30px);font-weight:500;letter-spacing:-.02em;line-height:1.15;max-width:640px}
+.topic .tags{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 0}
+.topic .tags span{border:1px solid var(--rule);border-radius:2px;padding:3px 8px;color:var(--mute)}
+.topic dl{margin:28px 0 0;display:grid;grid-template-columns:120px 1fr;gap:0 24px;max-width:720px}
+.topic dt,.topic dd{margin:0;padding:16px 0;border-top:1px solid var(--rule)}
+.topic dt{color:var(--mute);padding-top:19px}
+.topic dd p{margin:0}.topic dd p+p,.topic dd ul{margin-top:10px}
+.topic ul{margin:0;padding-left:18px}.topic li+li{margin-top:6px}
+@media(max-width:560px){.topic dl{grid-template-columns:1fr}.topic dt{padding-bottom:0;border-top:1px solid var(--rule)}.topic dd{border-top:0;padding-top:6px}}
+.side{display:flex;flex-direction:column;gap:12px;align-self:start;position:sticky;top:24px}
+.side .mono{color:var(--mute);margin-top:8px}
+
+.ways{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:0 32px}
+.ways div{padding:26px 0;border-bottom:1px solid var(--rule)}
+.ways b{display:block;font-size:21px;font-weight:500;letter-spacing:-.01em;margin:10px 0 8px}
+.ways p{margin:0;font-size:15px;color:var(--mute)}.ways .mono{color:var(--g)}
+</style>
+</head>
+<body>
+
+<header class="w">
+  <a class="brand" href="index.html" aria-label="Clinical Data Science, home">
+    <svg width="34" height="22" viewBox="0 0 34 22" aria-hidden="true"><path d="M0 3H12C20 3 20 11 28 11M0 11H28M0 19H12C20 19 20 11 28 11" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="29" cy="11" r="4" fill="var(--g)"/></svg>
+    <span><b>Clinical Data Science</b><span class="mono">LMU KLINIKUM · RADIOLOGY</span></span>
+  </a>
+  <nav aria-label="Main"><a href="index.html#research">Research</a><a href="index.html#projects">Projects</a><a href="index.html#team">Team</a><a href="index.html#publications">Publications</a><a href="index.html#news">News</a><a class="j" href="join.html" aria-current="page">Join us</a></nav>
+</header>
+
+<main>
+<section class="ph w">
+  <p class="mono rv">JOIN US</p>
+  <h1 class="rv">Work on routine clinical data.</h1>
+  <p class="lead rv">We supervise Master's theses and doctoral projects. Every project uses real data from LMU University Hospital, and the data stay inside the hospital.</p>
+</section>
+
+<section class="sec w" id="topics">
+  <div class="hd rv"><h2>Open topics</h2><span class="mono" style="color:var(--mute)">1 OPEN</span></div>
+
+  <article class="topic rv" id="msc-ct-report-embeddings">
+    <div>
+      <p class="mono" style="color:var(--g);margin:0 0 12px">MASTER'S THESIS · AI-BAY-HEALTH</p>
+      <h3>CT and report embeddings for survival prediction in lung cancer</h3>
+      <div class="tags mono"><span>6 MONTHS</span><span>PYTHON · PYTORCH</span><span>SURVIVAL ANALYSIS</span><span>CO-SUPERVISION TUM</span></div>
+      <dl>
+        <dt class="mono">QUESTION</dt>
+        <dd><p>Do frozen foundation-model embeddings of the baseline chest CT and its German radiology report improve survival prediction in lung cancer over age, sex and stage? Does aligning image and text in a shared embedding space add more than concatenating them?</p></dd>
+        <dt class="mono">CONTEXT</dt>
+        <dd><p>The Bavarian AI Foundation Model Initiative (AI-BAY-HEALTH) trains encoders for imaging, text and other modalities in one shared embedding space. LMU validates them on routine data behind the hospital firewall. Data come from smartCCC, the FHIR platform of the Munich Comprehensive Cancer Centre, with about 6,500 lung cancer patients. Whether CT and report embeddings carry prognostic information on German routine data is largely untested.</p></dd>
+        <dt class="mono">APPROACH</dt>
+        <dd><ul>
+          <li>Pipeline: cohort query on smartCCC, image retrieval from PACS, and embedding extraction with frozen public encoders on the in-house GPU cluster. Consortium encoders follow once released.</li>
+          <li>Model ladder: clinical Cox baseline; text alone; image alone; clinical plus text, plus image, plus both.</li>
+          <li>Alignment experiment: contrastive projection heads trained on local CT-report pairs, compared with concatenation and a pretrained joint space.</li>
+          <li>Evaluation: temporal split; C-index, time-dependent AUC, calibration, bootstrap intervals for the gain over the clinical baseline, decision curves.</li>
+        </ul></dd>
+        <dt class="mono">YOU</dt>
+        <dd><p>A computer science or data science MSc student with solid Python and PyTorch, interest in multimodal representation learning and willingness to learn survival analysis. Reading German helps.</p></dd>
+        <dt class="mono">SUPERVISION</dt>
+        <dd><p>Michael Ingrisch (Clinical Data Science, LMU Klinikum), with co-supervision and examination at TUM Informatics.</p></dd>
+      </dl>
+    </div>
+    <aside class="side">
+      <a class="btn p" href="mailto:michael.ingrisch@med.uni-muenchen.de?subject=MSc%20thesis%3A%20CT%20and%20report%20embeddings">Apply by email <span aria-hidden="true">→</span></a>
+      <a class="btn" href="files/msc-thesis-ct-report-embeddings.pdf">Proposal, 1 page PDF <span aria-hidden="true">↓</span></a>
+      <p class="mono">SEND A CV, TRANSCRIPT AND A FEW LINES ON WHY THIS TOPIC.</p>
+    </aside>
+  </article>
+</section>
+
+<section class="sec w">
+  <div class="hd rv"><h2>Other ways in</h2></div>
+  <div class="ways">
+    <div class="rv"><span class="mono">MASTER'S</span><b>Your own topic</b><p>If your idea fits one of our research lines, write to us with a short outline.</p></div>
+    <div class="rv"><span class="mono">DOCTORAL</span><b>Dr. med. and PhD</b><p>Positions and doctoral topics are posted on this page when they open.</p></div>  </div>
+</section>
+</main>
+
+<footer><div class="w">
+  <div><b>Clinical Data Science</b><br>Department of Radiology, LMU University Hospital Munich</div>
+  <nav aria-label="Footer"><a href="https://github.com/ClinicalDataScience">GitHub</a><a href="#">Google Scholar</a><a href="#">Contact</a><a href="#">Impressum</a><a href="#">Datenschutz</a></nav>
+</div></footer>
+
+<script src="design/site.js"></script>
+</body>
+</html>

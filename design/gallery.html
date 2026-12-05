@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Figure gallery · Clinical Data Science</title>
+<!-- Prototype only: the Astro build self-hosts both fonts (GDPR). -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css">
+<style>
+/* Working page for figures. Every figure appears in light and dark at full width, and on a phone width.
+   To add a candidate: write design/figures/<name>.js, add a <script> below and one entry to FIGS. */
+.top{padding-block:clamp(32px,5vw,56px) 8px}
+.top h1{margin:0;font-size:clamp(32px,4vw,48px);font-weight:500;letter-spacing:-.03em}
+.top p{margin:12px 0 0;color:var(--mute);max-width:680px}
+.fg{margin-top:56px}
+.fg .hd .st{padding:2px 8px;border-radius:2px;border:1px solid currentColor}
+.st.approved,.st.picked{color:var(--g)}.st.candidate{color:var(--ink)}.st.notliked,.st.retired,.st.aside{color:var(--mute);border-style:dashed}
+.fg .note{margin:14px 0 0;color:var(--mute);max-width:760px;font-size:15px}
+.fg .tools{display:flex;gap:10px;margin-top:14px}
+.fg button{font:inherit;font-size:13px;background:none;color:var(--ink);border:1px solid var(--rule);border-radius:3px;padding:6px 12px;cursor:pointer}
+.fg button:hover{border-color:var(--g);color:var(--g)}
+.frames{display:grid;grid-template-columns:minmax(0,1fr) 375px;gap:16px;margin-top:20px}
+@media(max-width:900px){.frames{grid-template-columns:1fr}}
+.frame{position:relative;background:var(--bg);color:var(--ink);border:1px solid var(--rule);border-radius:4px}
+.frame.dark{color-scheme:dark}.frame.soft{background:var(--soft)}
+.frame .lab{position:absolute;top:8px;left:10px;color:var(--mute);font-size:10px;z-index:1}
+.frame div{position:relative;height:clamp(260px,30vw,360px);margin:28px 16px 16px}
+.frame.phone div{height:260px}
+.frame canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.wide{display:grid;gap:16px}
+/* contact sheet: one round of sketches side by side, light mode only; full views follow below */
+.sheet{margin-top:56px;width:min(calc(100vw - 48px),1560px);margin-left:50%;transform:translateX(-50%)}
+.sheet .hd,.sheet>p{max-width:1136px;margin-inline:auto}
+.sheet>p{margin-top:14px;color:var(--mute);font-size:15px}
+.sheet .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:20px}
+@media(max-width:1259px){.sheet .grid{grid-template-columns:1fr}.sheet{width:auto;margin-left:0;transform:none}} /* keep canvases at 560 px or wider, so the wide layout shows */
+.sheet .frame div{height:clamp(220px,22vw,300px)}
+.sheet .frame .lab{color:var(--ink);font-size:11px}
+.sheet .frame .lab a{color:var(--mute);margin-left:10px}
+</style>
+</head>
+<body>
+<main class="w">
+  <section class="top">
+    <p class="mono" style="color:var(--g);margin:0 0 12px">DESIGN · FIGURES</p>
+    <h1>Figure gallery</h1>
+    <p>All figures in one place, in light and dark mode and at phone width. The smartCCC timelines figure is the reference for style. Content pages pick a figure by name; they never draw one.</p>
+  </section>
+  <div id="sheets"></div>
+  <div id="figs"></div>
+</main>
+
+<script src="figures/stage.js"></script>
+<script src="figures/timelines.js"></script>
+<script src="figures/ct-report.js"></script>
+<script src="figures/_sketch.js"></script>
+<script src="figures/evidence.js"></script>
+<script src="figures/embeddings.js"></script>
+<script src="figures/cases.js"></script>
+<script src="figures/model-to-data.js"></script>
+<script src="figures/sources.js"></script>
+<script src="figures/r1-anatomy.js"></script>
+<script src="figures/r1-snapshot.js"></script>
+<script src="figures/r1-single.js"></script>
+<script src="figures/r1-pixels.js"></script>
+<script src="figures/r1-halves.js"></script>
+<script src="figures/r1-dense.js"></script>
+<script src="figures/r1-sweep.js"></script>
+<script src="figures/r1-nodule.js"></script>
+<script src="figures/r2-evidence.js"></script>
+<script src="figures/r2-byproduct.js"></script>
+<script src="figures/r2-ct-flow.js"></script>
+<script src="figures/r3-embed.js"></script>
+<script src="figures/r3-domains.js"></script>
+<script src="figures/r3-cases.js"></script>
+<script src="figures/r3-screening.js"></script>
+<script src="figures/r3-model-to-data.js"></script>
+<script src="figures/r3-sources.js"></script>
+<script src="figures/r3-weave.js"></script>
+<script src="figures/r4-three-models.js"></script>
+<script src="figures/r4-braid.js"></script>
+<script>
+const FIGS = [
+  { id: 'timelines', title: 'smartCCC: timelines into one repository', status: 'approved', use: 'smartCCC feature, research line 01',
+    note: 'Patient timelines with clinical events draw in; data flow along them into the smartCCC clinical data repository. Reference for the style of every other figure.' },
+  { id: 'ctReport', title: 'CT slice and report', status: 'retired', use: 'none; replaced as hero by evidence',
+    note: 'A chest CT slice as a point grid, one finding linked to a phrase in the report. Retired: the link over the top and the scan line were the problem (principles 1 and 2). Replaced as hero by sketch I.' },
+  /* Refined figures, one per place on the site. */
+  { id: 'evidence', title: 'Hero: routine data into evidence', status: 'approved', use: 'hero',
+    note: 'Images, reports and records flow into one node, which opens into a survival-type plot. The curves are schematic and carry no data. Refined from sketch I.' },
+  { id: 'embeddings', title: 'AI-BAY-HEALTH: CT and report against the clinical baseline', status: 'approved', use: 'research line 02 (Multimodal AI and evaluation) and the AI-BAY-HEALTH project',
+    note: 'CT and report pass a frozen encoder and meet age, sex and stage in one survival model. No result is drawn: the question is open. Refined from sketch L.' },
+  { id: 'cases', title: 'autoPET: the patient matters more than the algorithm', status: 'approved', use: 'autoPET project',
+    note: 'One column per patient, one mark per algorithm. Columns differ a lot; marks within a column sit close together. Schematic, no numbers. Refined from sketch N.' },
+  { id: 'modelToData', title: 'Thoracic imaging: the model goes to the data', status: 'approved', use: 'AI in thoracic imaging',
+    note: 'A model enters the data platform, runs over the screening CTs, and only results leave. The images stay where they are. Refined from sketch P.' },
+  { id: 'sources', title: 'Clinical agents: every statement with its source', status: 'approved', use: 'clinical agents project',
+    note: 'A tumour board draft below a patient timeline. Each statement is tied to the event it comes from; one statement has no source and stays dashed. Refined from sketch Q.' },
+  /* Round 4: research line 02 as a whole. */
+  { id: 'r4ThreeModels', round: 4, k: 'S', title: 'S · Line 02: three models through the same routine data', status: 'aside', use: 'none (round 4; research line 02)',
+    note: 'Three models pass through the same routine data and meet in one node, which opens into per-case results, one strip per model. The strips are schematic and equally spread: the question, not an answer.' },
+  { id: 'r4Braid', round: 4, k: 'T', title: 'T · Line 02: each model reads its lanes', status: 'aside', use: 'none (round 4; research line 02)',
+    note: 'Images, reports and records enter as lanes. Segmentation reads images; the foundation model reads images and reports; the agent reads reports and records. All end in one question.' },
+  /* Round 3: candidates per project and research line, built on the confirmed principles. */
+  { id: 'r3Embed', round: 3, k: 'L', title: 'L · AI-BAY-HEALTH: CT and report against the clinical baseline', status: 'picked', use: 'none (round 3; AI-BAY-HEALTH)',
+    note: 'CT and report pass a frozen encoder and meet age, sex and stage in one survival model. No result is drawn: the question is open. Sketch K from round 2 is the other candidate for this project.' },
+  { id: 'r3Domains', round: 3, k: 'M', title: 'M · autoPET: outside the training domain', status: 'aside', use: 'none (round 3; autoPET)',
+    note: 'Training data from one tracer and one centre flow into a model. Its per-case scores are tight in the same domain and spread out for another centre and another tracer. Schematic, no numbers.' },
+  { id: 'r3Cases', round: 3, k: 'N', title: 'N · autoPET: the patient matters more than the algorithm', status: 'picked', use: 'none (round 3; autoPET)',
+    note: 'One column per patient, one mark per algorithm. Columns differ a lot; marks within a column sit close together. Schematic, no numbers.' },
+  { id: 'r3Screening', round: 3, k: 'O', title: 'O · Thoracic: screening CTs into independent evaluation', status: 'aside', use: 'none (round 3; AI in thoracic imaging)',
+    note: 'Chest outlines in hairlines, some with nodules, flow into LUCQUE. Sketch A from round 1 is the simpler relative.' },
+  { id: 'r3ModelToData', round: 3, k: 'P', title: 'P · Thoracic: the model goes to the data', status: 'picked', use: 'none (round 3; AI in thoracic imaging)',
+    note: 'A model enters the data platform, runs over the screening CTs, and only results leave. The images stay where they are.' },
+  { id: 'r3Sources', round: 3, k: 'Q', title: 'Q · Clinical agents: every statement with its source', status: 'picked', use: 'none (round 3; clinical agents)',
+    note: 'A tumour board draft below a patient timeline. Each statement is tied to the event it comes from; one statement has no source and stays dashed.' },
+  { id: 'r3Weave', round: 3, k: 'R', title: 'R · Clinical agents: an agent reads across the record', status: 'aside', use: 'none (round 3; clinical agents)',
+    note: 'The agent is one green path that weaves across record, imaging and pathology and ends in the case summary.' },
+  /* Round 2: first sketches built on the draft principles from round 1. */
+  { id: 'r2Evidence', round: 2, k: 'I', title: 'I · Routine data into evidence', status: 'picked', use: 'hero (picked 5 Dec; to refine)',
+    note: 'Images, reports and records flow into one node; a survival-type plot draws in on the other side. v2: finer steps and censoring ticks. The curves are schematic and carry no data.' },
+  { id: 'r2Byproduct', round: 2, k: 'J', title: 'J · Routine care generates routine data', status: 'aside', use: 'none (round 2 sketch, hero idea)',
+    note: 'Routine care runs on past the right edge. Each event generates data, which drops to a collecting line that ends in one node. v2: the node opens into an evidence panel. Pixel-grid dialect.' },
+  { id: 'r2CtFlow', round: 2, k: 'K', title: 'K · CT and report, reworked', status: 'candidate', use: 'none (round 2 sketch; rework of the CT-and-report figure)',
+    note: 'The pixel CT slice and the report kept as two sources on the left; no scan line and no long link. Data flow from both into one model.' },
+  /* Round 1 contrast set: rough sketches. Each changes one thing about timelines; the file header says which. */
+  { id: 'r1Anatomy', round: 1, k: 'A', title: 'A · Chest outline to report', status: 'candidate', use: 'none (round 1 sketch)',
+    note: 'An axial chest outline in hairlines; one finding sends data along a line into the report.' },
+  { id: 'r1Snapshot', round: 1, k: 'B', title: 'B · One record, six sources', status: 'candidate', use: 'none (round 1 sketch)',
+    note: 'A patient record at one moment: six kinds of data around one node. No time axis.' },
+  { id: 'r1Single', round: 1, k: 'C', title: 'C · One patient', status: 'candidate', use: 'none (round 1 sketch)',
+    note: 'A single timeline with every event named, ending in that patient\'s record.' },
+  { id: 'r1Pixels', round: 1, k: 'D', title: 'D · Timelines on a pixel grid', status: 'candidate', use: 'none (round 1 sketch)',
+    note: 'The timelines figure drawn with square dots, square events and a square node.' },
+  { id: 'r1Halves', round: 1, k: 'E', title: 'E · Timelines linked to a table', status: 'candidate', use: 'none (round 1 sketch)',
+    note: 'Two halves: patient timelines on the left, the repository as a table on the right, joined by one arc.' },
+  { id: 'r1Dense', round: 1, k: 'F', title: 'F · Many timelines', status: 'candidate', use: 'none (round 1 sketch)',
+    note: 'The timelines figure with several times as many patients and events.' },
+  { id: 'r1Sweep', round: 1, k: 'G', title: 'G · Timelines under a scan line', status: 'candidate', use: 'none (round 1 sketch)',
+    note: 'The timelines figure revealed by a scan line that returns and lights up events as it passes.' },
+  { id: 'r1Nodule', round: 1, k: 'H', title: 'H · Scans into a detection model', status: 'candidate', use: 'none (round 1 sketch)',
+    note: 'Scans flow into a detection model; one scan is flagged as a nodule.' },
+];
+const label = { approved: 'APPROVED', picked: 'PICKED · TO REFINE', candidate: 'CANDIDATE', aside: 'SET ASIDE', notliked: 'NOT LIKED', retired: 'RETIRED' };
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const rounds = [...new Set(FIGS.filter(f => f.round).map(f => f.round))].sort((a, b) => b - a);
+const ROUND = {
+  4: { tag: 'SORTED · 5 DEC', text: 'Two variants for research line 02 as a whole. Neither convinced Michael; line 02 reuses the AI-BAY-HEALTH figure (embeddings) instead.' },
+  3: { tag: 'SORTED · 5 DEC', text: 'Candidates for AI-BAY-HEALTH (L, and K from round 2), autoPET (M, N), thoracic imaging (O, P, and A from round 1) and clinical agents (Q, R). Picked: L, N, P and Q. All plots are schematic and carry no numbers.' },
+  1: { tag: 'SORTED · 5 DEC', text: 'Each sketch changes one thing about the timelines figure. Result: A, C, D, F and H feel right (A for the thoracic line, C for a detailed description); B is nice but second to D; E and G were not chosen.' },
+  2: { tag: 'SORTED · 5 DEC', text: 'I and J are hero ideas; K is the CT-and-report figure reworked. K is nice. I and J were revised (finer survival plot, evidence panel) and are "much better". J renamed to "Routine care generates routine data".' },
+};
+/* The current set: one figure per place on the site, shown together to judge them as a family. */
+const SET = [['timelines', 'smartCCC'], ['evidence', 'Hero'], ['embeddings', 'Research line 02 · AI-BAY-HEALTH'], ['cases', 'autoPET'], ['modelToData', 'AI in thoracic imaging'], ['sources', 'Clinical agents']];
+const setHTML = `
+  <section class="sheet" id="set">
+    <div class="hd"><h2>Current set</h2><span class="mono st approved">APPROVED · 5 DEC</span></div>
+    <p>All six figures are approved: smartCCC, the hero and one per project. Full views in light, dark and phone width follow below the rounds.</p>
+    <div class="tools fg" style="margin-top:14px;max-width:1136px;margin-inline:auto"><button data-replay="set">Replay all</button></div>
+    <div class="grid">${SET.map(([id, place]) => `
+      <div class="frame"><span class="mono lab">${esc(place).toUpperCase()}<a href="#${id}">DARK · PHONE ↓</a></span><div><canvas data-figure="${id}"></canvas></div></div>`).join('')}
+    </div>
+  </section>`;
+document.getElementById('sheets').innerHTML = setHTML + rounds.map(r => `
+  <section class="sheet" id="round${r}">
+    <div class="hd"><h2>Round ${r}</h2><span class="mono st candidate">${ROUND[r].tag}</span></div>
+    <p>${esc(ROUND[r].text)}</p>
+    <div class="tools fg" style="margin-top:14px;max-width:1136px;margin-inline:auto"><button data-replay="round${r}">Replay all</button></div>
+    <div class="grid">${FIGS.filter(f => f.round === r).map(f => `
+      <div class="frame"><span class="mono lab">${esc(f.title).toUpperCase()}<a href="#${f.id}">DARK · PHONE ↓</a></span><div><canvas data-figure="${f.id}"></canvas></div></div>`).join('')}
+    </div>
+  </section>`).join('');
+document.getElementById('figs').innerHTML = FIGS.map(f => `
+  <section class="fg" id="${f.id}">
+    <div class="hd"><h2>${esc(f.title)}</h2><span class="mono st ${f.status}">${label[f.status]}</span></div>
+    <p class="note">${esc(f.note)}<br><span class="mono">USED IN · ${esc(f.use).toUpperCase()} · design/figures/ · CDS.figures.${f.id}</span></p>
+    <div class="tools"><button data-replay="${f.id}">Replay</button></div>
+    <div class="frames">
+      <div class="wide">
+        <div class="frame"><span class="mono lab">LIGHT</span><div><canvas data-figure="${f.id}"></canvas></div></div>
+        <div class="frame dark"><span class="mono lab">DARK</span><div><canvas data-figure="${f.id}"></canvas></div></div>
+      </div>
+      <div class="frame phone"><span class="mono lab">PHONE · 375 PX</span><div><canvas data-figure="${f.id}"></canvas></div></div>
+    </div>
+  </section>`).join('');
+CDS.mountAll();
+document.addEventListener('click', e => {
+  const id = e.target.dataset && e.target.dataset.replay;
+  if (id) document.querySelectorAll(`#${id} canvas`).forEach(cv => cv._cds && cv._cds.replay());
+});
+</script>
+</body>
+</html>

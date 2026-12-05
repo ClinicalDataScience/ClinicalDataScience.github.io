@@ -1,0 +1,32 @@
+/* Shared styles for all pages. In the Astro build this becomes the base layout CSS.
+   VOICE calm, clinical, anti-hype. COLOUR white ground, ink, one LMU green.
+   TYPE Instrument Sans + IBM Plex Mono labels. LAYOUT one column, 1200px max, hairline rules. */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0c1210);--ink:light-dark(#0E1512,#E6ECE8);--mute:light-dark(#4F5A55,#9DA9A3);--g:light-dark(#007E36,#5CC47A);--soft:light-dark(#F2F5F2,#141C18);--rule:light-dark(#DDE3DE,#26302B);--on:light-dark(#ffffff,#0c1210)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Instrument Sans",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit;text-decoration:none}a:hover{color:var(--g)}a:focus-visible{outline:2px solid var(--g);outline-offset:3px}
+.w{max-width:1200px;margin:0 auto;padding:0 clamp(18px,4vw,32px)}
+.mono{font-family:"IBM Plex Mono",monospace;font-size:12px;letter-spacing:.05em}
+h2{margin:0;font-size:clamp(26px,3vw,32px);font-weight:500;letter-spacing:-.02em;line-height:1.1}
+.hd{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:8px 16px;border-bottom:1px solid var(--ink);padding-bottom:14px}
+.sec{margin-top:clamp(64px,8vw,104px)}
+.tbd{color:var(--mute);border-bottom-style:dashed}
+.more{display:inline-block;margin-top:18px;color:var(--g);font-weight:500}
+.btn{display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:48px;padding:0 20px;border:1px solid var(--ink);border-radius:3px;font-weight:500}
+.btn.p{background:var(--ink);color:var(--on);border-color:var(--ink)}.btn.p:hover{background:var(--g);border-color:var(--g);color:#fff}
+.js .rv{opacity:0;transform:translateY(18px);transition:opacity .8s ease,transform .8s ease}.js .rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* header */
+header{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px 40px;padding-block:22px}
+.brand{display:flex;align-items:center;gap:12px}.brand b{display:block;font-weight:600;font-size:17px;letter-spacing:-.01em;line-height:1.15}
+.brand span span{color:var(--mute);font-size:11px}
+nav{display:flex;gap:6px 26px;font-size:15px;overflow-x:auto;scrollbar-width:none}
+nav a{flex:none;padding-block:6px}nav .j{color:var(--g);font-weight:600}nav [aria-current]{border-bottom:1px solid currentColor}
+@media(max-width:700px){header nav{width:100%;padding-top:4px;border-top:1px solid var(--rule)}}
+
+/* footer */
+footer{margin-top:clamp(80px,10vw,120px);border-top:1px solid var(--rule)}
+footer .w{display:flex;flex-wrap:wrap;gap:20px 64px;justify-content:space-between;padding-block:36px 52px;font-size:14px;color:var(--mute)}
+footer b{color:var(--ink);font-weight:600}footer nav{font-size:14px;gap:6px 22px;flex-wrap:wrap}

@@ -1,0 +1,12 @@
+name: Clinical Data Science
+unit: Department of Radiology, LMU University Hospital Munich
+kicker: Research group · LMU University Hospital Munich
+hero: Learning from the data hospitals already have.
+lead: >-
+  We build and test AI on routine clinical data: images, reports and longitudinal
+  patient records. The aim is evidence that holds in real care, not only on benchmarks.
+hero_figure: null   # open: see design/FIGURES-HANDOFF.md
+links:
+  github: https://github.com/ClinicalDataScience
+  scholar: null
+  contact: null
