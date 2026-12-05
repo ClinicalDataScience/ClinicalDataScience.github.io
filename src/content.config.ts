@@ -51,6 +51,8 @@ const team = defineCollection({
     photo: z.string().nullable().default(null),
     email: z.string().email().optional(),
     funding: z.string().optional(),
+    now: z.string().optional(),
+    now_url: z.string().url().optional(),
     hidden: z.boolean().default(false),
     links: z.record(z.string(), z.string().url()).default({}),
   }),

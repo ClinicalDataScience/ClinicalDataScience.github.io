@@ -14,6 +14,7 @@ const page = hasPage(person) ? `/team/${person.id}` : null;
   {page ? <a href={page}><b>{d.name}</b> <i aria-hidden="true">→</i></a> : <b>{d.name}</b>}
   <span>{d.role}</span>
   {d.funding && <span>Funded by {d.funding}</span>}
+  {d.now && (d.now_url ? <a class="now" href={d.now_url}>Now: {d.now} <i aria-hidden="true">↗</i></a> : <span>Now: {d.now}</span>)}
 </div>
 <style>
   div { display: flex; flex-direction: column; gap: 4px; }
@@ -21,5 +22,7 @@ const page = hasPage(person) ? `/team/${person.id}` : null;
   .av.pi { background: var(--ink); color: var(--on); }
   b { font-weight: 600; line-height: 1.3; }
   a i { font-style: normal; color: var(--g); }
+  .now { font-size: 14px; color: var(--mute); }
+  .now:hover { color: var(--g); }
   span:not(.av) { font-size: 14px; color: var(--mute); }
 </style>
