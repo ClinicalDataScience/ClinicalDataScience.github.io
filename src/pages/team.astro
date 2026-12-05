@@ -33,12 +33,6 @@ const GROUPS = [
       <div class="cl">{clinical.map((c) => <ClinicalTile person={c} />)}</div>
     </section>
   )}
-  {alumni.length > 0 && (
-    <section class="sec w">
-      <SectionHead title="Alumni" />
-      <TeamGrid people={alumni} />
-    </section>
-  )}
   {collaborators.length > 0 && (
     <section class="sec w" id="collaborators">
       <SectionHead title="Collaborators" />
@@ -57,6 +51,12 @@ const GROUPS = [
           </ul>
         </div>
       ))}
+    </section>
+  )}
+  {alumni.length > 0 && (
+    <section class="sec w">
+      <SectionHead title="Alumni" />
+      <TeamGrid people={alumni} />
     </section>
   )}
 </Base>
