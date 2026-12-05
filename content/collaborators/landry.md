@@ -1,6 +1,7 @@
 ---
 name: Prof. Guillaume Landry
-affiliation: Image Guided Radiation Therapy, Department of Radiation Oncology, LMU University Hospital
+affiliation: Image Guided Radiation Therapy, Department of Radiation Oncology
 url: https://lmu-art-lab.userweb.mwn.de/author/guillaume-landry/
 order: 6
+group: lmu
 ---
