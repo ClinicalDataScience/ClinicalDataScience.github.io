@@ -1,7 +1,6 @@
 // Checks on the built site in dist/, run after every build.
 //   Fails if any page contains an HTML comment (internal remarks must never be published).
 //   Fails if an internal link or #anchor does not resolve to a built page or id.
-//   Prints the placeholders left on the legal pages (launch blockers).
 import fs from 'node:fs';
 import path from 'node:path';
 
@@ -34,16 +33,6 @@ for (const [url, h] of html) {
     if (!isPage && !isFile) { errors.push(`${url}: link to ${link} does not resolve`); continue; }
     if (hash && isPage && !ids.get(target).has(hash)) errors.push(`${url}: link to ${link}: no id "${hash}" on ${target}`);
   }
-}
-
-const placeholders = [];
-for (const u of ['/impressum', '/datenschutz']) {
-  const n = (html.get(u)?.match(/class="ph-text/g) || []).length;
-  if (n) placeholders.push(`${u}: ${n} placeholders`);
-}
-if (placeholders.length) {
-  console.log('Launch blockers on the legal pages:');
-  placeholders.forEach((p) => console.log(`  ${p}`));
 }
 
 if (errors.length) {

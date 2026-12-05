@@ -17,6 +17,8 @@ const schema = z.object({
     github: z.string().url().nullable().optional(),
     scholar: z.string().url().nullable().optional(),
     contact: z.string().nullable().optional(),
+    imprint: z.string().url(),
+    privacy: z.string().url(),
   }),
   join: intro.extend({
     apply_note: z.string().optional(),

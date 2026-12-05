@@ -1,5 +1,5 @@
 name: Clinical Data Science
-unit: Department of Radiology, LMU University Hospital Munich
+unit: Department of Radiology, LMU University Hospital, LMU Medizin, Ludwig-Maximilians-Universität München
 kicker: Research group · LMU University Hospital Munich
 hero: Learning from the data hospitals already have.
 lead: >-
@@ -10,6 +10,9 @@ links:
   github: https://github.com/ClinicalDataScience
   scholar: null
   contact: null
+  # Legal notice and privacy policy of LMU University Hospital, as for the other groups of the department
+  imprint: https://www.lmu-klinikum.de/imprint?homepage=b2c7dca3b5b72d5e
+  privacy: https://www.lmu-klinikum.de/data_safety
 
 # Join page: intro and the "Other ways in" list. Open topics are files in join/.
 join:

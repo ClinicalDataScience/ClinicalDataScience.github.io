@@ -91,7 +91,7 @@ If you work inside the LRZ Sync+Share folder, `node_modules/`, `dist/`, `.astro/
 ## Rules
 
 - **Voice.** Plain scientific English. Short declarative sentences. No hype words, no em-dashes. State scope and limits.
-- **Privacy.** Fonts are served from this site; nothing loads from Google or other third parties. No analytics, no cookies, no embedded videos, maps or social media widgets. Adding any of these needs a change to the privacy notice first.
+- **Privacy.** Fonts are served from this site; nothing loads from Google or other third parties. No analytics, no cookies, no embedded videos, maps or social media widgets. Impressum and Datenschutz link to the LMU University Hospital pages (`imprint` and `privacy` in `content/site.yml`), as for the other groups of the department; adding any of these would need a privacy notice of our own first.
 - **Photos.** Only with the person's written consent. When someone leaves, ask whether their photo stays on the alumni list.
 - **Internal remarks** stay in `%% %%` notes or `<!-- -->` comments. Never write them as plain text.
 
@@ -99,7 +99,6 @@ If you work inside the LRZ Sync+Share folder, `node_modules/`, `dist/`, `.astro/
 
 The site goes live when Michael switches on GitHub Pages. Before that:
 
-- [ ] Impressum and Datenschutzerklärung: replace the placeholders on `/impressum` and `/datenschutz` with the text cleared by LMU Klinikum communications (`src/pages/impressum.astro`, `src/pages/datenschutz.astro`).
 - [ ] Resolve every open `verify` and `TODO` comment (listed by `npm run check:content`), including the smartCCC figures ("more than 60,000 patients", "about 6,500 lung cancer patients").
 - [ ] Mark further featured publications in `content/publications.bib` (autoPET III is featured).
 
