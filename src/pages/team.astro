@@ -2,12 +2,13 @@
 import Base from '../layouts/Base.astro';
 import SectionHead from '../components/SectionHead.astro';
 import TeamGrid from '../components/TeamGrid.astro';
-import { getTeam, getTopics } from '../lib/data';
+import { getTeam, getTopics, getCollaborators } from '../lib/data';
 
 const team = await getTeam();
 const current = team.filter((p) => p.data.status === 'current');
 const alumni = team.filter((p) => p.data.status === 'alumni');
 const topics = await getTopics();
+const collaborators = await getCollaborators();
 ---
 <Base title="Team" description="Members and alumni of the Clinical Data Science group.">
   <section class="ph w">
@@ -24,4 +25,24 @@ const topics = await getTopics();
       <TeamGrid people={alumni} />
     </section>
   )}
+  {collaborators.length > 0 && (
+    <section class="sec w" id="collaborators">
+      <SectionHead title="Collaborators" />
+      <ul class="co">
+        {collaborators.map((c) => (
+          <li class="rv">
+            {c.data.url ? <a href={c.data.url}><b>{c.data.name}</b> <i aria-hidden="true">↗</i></a> : <b>{c.data.name}</b>}
+            {c.data.affiliation && <span>{c.data.affiliation}</span>}
+          </li>
+        ))}
+      </ul>
+    </section>
+  )}
 </Base>
+<style>
+  .co { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 0 32px; }
+  .co li { padding: 18px 0; border-bottom: 1px solid var(--rule); display: flex; flex-direction: column; gap: 2px; }
+  .co b { font-weight: 600; }
+  .co i { font-style: normal; color: var(--g); }
+  .co span { font-size: 14px; color: var(--mute); }
+</style>

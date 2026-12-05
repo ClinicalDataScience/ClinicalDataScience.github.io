@@ -47,4 +47,3 @@ Single centre, retrospective, internal validation. No patient data leave the hos
 Started in 2026. A [Master's thesis](/join#msc-ct-report-embeddings) on this question is open.
 
 <!-- Acknowledgement required in publications: "This work was supported through the Bavarian AI-Foundation Model Initiative (AI-Bay.eu), funded by the Bavarian State Ministry of Science and the Arts (StMWK)." -->
-<!-- verify with Michael: naming Björn Eskofier as partner on the public page -->

@@ -5,4 +5,37 @@ order: 1
 status: current
 photo: null
 email: michael.ingrisch@med.uni-muenchen.de
+links:
+  orcid: https://orcid.org/0000-0003-0268-9078
+  scholar: https://scholar.google.com/citations?user=QLkgPzoAAAAJ
+  mcml: https://mcml.ai/research/groups/ingrisch/
 ---
+Professor of Clinical Data Science in Radiology at LMU University Hospital Munich. Physicist by training; came to radiology through quantitative MRI.
+
+<!-- verify with Michael: every entry below is taken from the earlier website draft; dates, titles and wording are unchecked -->
+
+## CV
+
+- **Since 2022.** Professor (W2, tenure track) of Clinical Data Science in Radiology, LMU University Hospital Munich.
+- **2020.** Habilitation in experimental radiology, LMU Munich.
+- **Since 2012.** Medical physics expert, Department of Radiology, LMU University Hospital Munich.
+- **2012.** Doctorate on the quantification of cerebral haemodynamics with dynamic contrast-enhanced MRI.
+- Studies in physics at LMU Munich and the University of Bayreuth.
+
+## Roles
+
+- Scientific lead, [smartCCC](smartccc), Comprehensive Cancer Center München.
+- Co-speaker, BZKF Lighthouse *Image-guided Local Therapy* (since 2025).
+- Co-organiser, [autoPET](autopet) challenge series at MICCAI (since 2022).
+- Steering committee, AI-HUB@LMU, representing the Medical Faculty (since 2024).
+- Scientific lead, MediKI; steering committee, CORE.
+
+## Fellowships
+
+- Principal Investigator, [Munich Center for Machine Learning](https://mcml.ai/research/groups/ingrisch/) (MCML).
+- Fellow, [Konrad Zuse School of Excellence in Reliable AI](https://zuseschoolrelai.de/) (relAI).
+
+## Awards
+
+- **2026.** Most Cited Paper Award, European Society of Radiology, for "ChatGPT makes medicine easy to swallow: an exploratory case study on simplified radiology reports" (European Radiology, 2023).
+- **2025.** Eugenie-und-Felix-Wachsmann-Innovationspreis, Deutsche Röntgengesellschaft, for the Q1 certification in artificial intelligence.

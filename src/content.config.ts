@@ -50,6 +50,19 @@ const team = defineCollection({
     status: z.enum(['current', 'alumni']),
     photo: z.string().nullable().default(null),
     email: z.string().email().optional(),
+    funding: z.string().optional(),
+    hidden: z.boolean().default(false),
+    links: z.record(z.string(), z.string().url()).default({}),
+  }),
+});
+
+const collaborators = defineCollection({
+  loader: md('collaborators'),
+  schema: z.object({
+    name: z.string(),
+    affiliation: z.string().optional(),
+    url: z.string().url().optional(),
+    order: z.number(),
   }),
 });
 
@@ -74,4 +87,4 @@ const join = defineCollection({
   }),
 });
 
-export const collections = { research, projects, team, news, join };
+export const collections = { research, projects, team, news, join, collaborators };

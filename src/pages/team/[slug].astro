@@ -1,0 +1,56 @@
+---
+// Personal page for every team member whose file in content/team/ has text below the frontmatter.
+// The body uses ## sections (for example CV, Roles, Fellowships, Awards); the side column shows
+// contact links from the frontmatter and the projects that list the person.
+import { render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import { getTeam, getProjects, hasPage } from '../../lib/data';
+import { linkLabel } from '../../lib/text';
+
+export async function getStaticPaths() {
+  const team = (await getTeam()).filter(hasPage);
+  return team.map((person) => ({ params: { slug: person.id }, props: { person } }));
+}
+const { person } = Astro.props;
+const d = person.data;
+const { Content } = await render(person);
+const projects = (await getProjects()).filter((p) => p.data.people.some((r) => r.id === person.id));
+const LABELS: Record<string, string> = { orcid: 'ORCID', scholar: 'Google Scholar', website: 'Website', github: 'GitHub', mcml: 'MCML profile', linkedin: 'LinkedIn' };
+---
+<Base title={d.name} description={`${d.name}, ${d.role}. Clinical Data Science, LMU University Hospital Munich.`}>
+  <section class="ph w">
+    <p class="mono k rv"><a href="/team">Team</a></p>
+    <h1 class="rv">{d.name}</h1>
+    <p class="lead rv">{d.role}{d.funding && `, funded by ${d.funding}`}</p>
+  </section>
+
+  <div class="sec w pg">
+    <article class="prose rv"><Content /></article>
+    <aside class="meta rv">
+      <dl>
+        {(d.email || Object.keys(d.links).length > 0) && (
+          <>
+            <dt class="mono">Contact</dt>
+            <dd>
+              {d.email && <a href={`mailto:${d.email}`}>{d.email}</a>}
+              {Object.entries(d.links).map(([k, u]) => <a href={u}>{LABELS[k] || linkLabel(k)} →</a>)}
+            </dd>
+          </>
+        )}
+        {projects.length > 0 && <><dt class="mono">Projects</dt><dd>{projects.map((p) => <a href={`/projects/${p.id}`}>{p.data.title}</a>)}</dd></>}
+      </dl>
+    </aside>
+  </div>
+</Base>
+<style>
+  .k a:hover { color: var(--ink); }
+  .pg { display: grid; grid-template-columns: minmax(0, 1fr) 280px; gap: 40px 64px; }
+  @media (max-width: 960px) { .pg { grid-template-columns: 1fr; } }
+  .prose { --label-col: 160px; }
+  .meta { align-self: start; position: sticky; top: 24px; }
+  dl { margin: 0; }
+  dt { color: var(--mute); text-transform: uppercase; padding-top: 14px; border-top: 1px solid var(--rule); }
+  dd { margin: 4px 0 16px; display: flex; flex-direction: column; gap: 4px; font-size: 15px; overflow-wrap: anywhere; }
+  dd a { color: var(--g); }
+  dd a:hover { color: var(--ink); }
+</style>

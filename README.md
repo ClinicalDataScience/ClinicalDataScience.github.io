@@ -23,6 +23,14 @@ Every recipe ends the same way: open a pull request (see "Review and deployment"
 
 **Add a person.** Copy an existing file in `content/team/`, name it after the last name in lower case (`mueller.md`), and fill in the fields. Before a photo goes online, the person must have given written consent.
 
+**Your personal page (optional).** Write text below the frontmatter of your file and you get a page at `/team/<file name>`, linked from the team page and your projects. Start with one or two sentences, then `##` sections such as `## CV`, `## Roles`, `## Fellowships`, `## Awards`, each a short list. Add contact links to the frontmatter: `links:` with `orcid`, `scholar`, `website`, `github` or `linkedin`. `content/team/ingrisch.md` is an example. Without text below the frontmatter there is no page.
+
+**Leave a person out for now.** Set `hidden: true`. The file stays; the person disappears from every page, including project pages, until you set it back to `false`.
+
+**Funding.** `funding: relAI` adds "Funded by relAI" under the role.
+
+**Add a collaborator.** One file per person or team in `content/collaborators/`: `name`, optional `affiliation` and `url`, `order`. They appear under Collaborators on the team page.
+
 **Move a person to alumni.** In their file, set `status: alumni`. They move from the current team to the alumni list.
 
 **Add a news item.** Create `content/news/YYYY-MM-short-name.md`:

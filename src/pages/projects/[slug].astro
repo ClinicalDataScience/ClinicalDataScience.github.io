@@ -5,7 +5,7 @@ import { render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import Figure from '../../components/Figure.astro';
 import Publication from '../../components/Publication.astro';
-import { getProjects, getTeam, lineTitles } from '../../lib/data';
+import { getProjects, getTeam, lineTitles, hasPage } from '../../lib/data';
 import { lineNo, linkLabel, href, teaser } from '../../lib/text';
 import { byKey } from '../../lib/bib';
 
@@ -39,7 +39,7 @@ const status = { active: 'Active', completed: 'Completed', planned: 'Planned' }[
     <aside class="meta rv">
       <dl>
         <dt class="mono">Status</dt><dd>{status}{d.since && `, since ${d.since}`}</dd>
-        {people.length > 0 && <><dt class="mono">People</dt><dd>{people.map((p) => <a href={`/team#${p.id}`}>{p.data.name}</a>)}</dd></>}
+        {people.length > 0 && <><dt class="mono">People</dt><dd>{people.map((p) => <a href={hasPage(p) ? `/team/${p.id}` : `/team#${p.id}`}>{p.data.name}</a>)}</dd></>}
         {d.partners.length > 0 && <><dt class="mono">Partners</dt><dd>{d.partners.map((p) => <span>{p}</span>)}</dd></>}
         {d.funding && <><dt class="mono">Funding</dt><dd><span>{d.funding}</span></dd></>}
         {Object.keys(d.links).length > 0 && <><dt class="mono">Links</dt><dd>{Object.entries(d.links).map(([k, u]) => <a href={href(u)}>{linkLabel(k)} →</a>)}</dd></>}
