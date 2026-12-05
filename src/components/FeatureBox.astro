@@ -1,0 +1,28 @@
+---
+// The featured project on the home page, in a tinted box with its figure.
+import type { CollectionEntry } from 'astro:content';
+import Figure from './Figure.astro';
+import { teaser } from '../lib/text';
+interface Props { project: CollectionEntry<'projects'> }
+const { project } = Astro.props;
+const d = project.data;
+---
+<div class="box">
+  <div class="t">
+    <p class="mono k">Featured project</p>
+    <h2>{d.title}</h2>
+    <p class="sub">{d.subtitle}</p>
+    <p class="tz">{teaser(project.body)}</p>
+  </div>
+  <div class="a"><a class="btn p" href={`/projects/${project.id}`}>Project page <span aria-hidden="true">→</span></a></div>
+  {d.figure && <Figure name={d.figure} class="fig2" />}
+</div>
+<style>
+  .box { background: var(--soft); border-radius: 4px; padding: clamp(24px, 4vw, 56px); display: flex; flex-wrap: wrap; gap: 32px 48px; align-items: flex-end; }
+  .t { flex: 999 1 480px; }
+  .a { flex: 1 1 240px; display: flex; flex-direction: column; gap: 12px; }
+  .k { color: var(--g); margin: 0 0 14px; text-transform: uppercase; }
+  h2 { font-size: clamp(30px, 3.6vw, 44px); }
+  .sub { margin: 6px 0 0; font-size: 20px; color: var(--mute); }
+  .tz { margin: 18px 0 0; color: var(--mute); max-width: 600px; }
+</style>

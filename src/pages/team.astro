@@ -1,0 +1,27 @@
+---
+import Base from '../layouts/Base.astro';
+import SectionHead from '../components/SectionHead.astro';
+import TeamGrid from '../components/TeamGrid.astro';
+import { getTeam, getTopics } from '../lib/data';
+
+const team = await getTeam();
+const current = team.filter((p) => p.data.status === 'current');
+const alumni = team.filter((p) => p.data.status === 'alumni');
+const topics = await getTopics();
+---
+<Base title="Team" description="Members and alumni of the Clinical Data Science group.">
+  <section class="ph w">
+    <p class="mono k rv">Team</p>
+    <h1 class="rv">Team</h1>
+  </section>
+  <section class="sec w">
+    <SectionHead title="Current members" />
+    <TeamGrid people={current} join={topics[0]?.data.type ?? null} />
+  </section>
+  {alumni.length > 0 && (
+    <section class="sec w">
+      <SectionHead title="Alumni" />
+      <TeamGrid people={alumni} />
+    </section>
+  )}
+</Base>

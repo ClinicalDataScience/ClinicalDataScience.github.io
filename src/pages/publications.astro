@@ -1,0 +1,25 @@
+---
+import Base from '../layouts/Base.astro';
+import SectionHead from '../components/SectionHead.astro';
+import Publication from '../components/Publication.astro';
+import { publications } from '../lib/bib';
+
+const pubs = publications();
+const years = [...new Set(pubs.map((p) => p.year))];
+---
+<Base title="Publications" description="Publications of the Clinical Data Science group.">
+  <section class="ph w">
+    <p class="mono k rv">Publications</p>
+    <h1 class="rv">Publications</h1>
+    <p class="lead rv">{pubs.length} papers, newest first.</p>
+  </section>
+  {years.map((y) => (
+    <section class="sec yr w" id={`y${y}`}>
+      <SectionHead title={String(y)} />
+      {pubs.filter((p) => p.year === y).map((p) => <Publication pub={p} authors />)}
+    </section>
+  ))}
+</Base>
+<style>
+  .yr { margin-top: clamp(40px, 5vw, 64px); }
+</style>

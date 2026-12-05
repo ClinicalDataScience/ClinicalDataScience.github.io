@@ -1,0 +1,33 @@
+---
+// One research line on the home page: number and label, title, summary, its projects, key paper.
+import type { CollectionEntry } from 'astro:content';
+import { lineNo } from '../lib/text';
+import { byKey } from '../lib/bib';
+interface Props { line: CollectionEntry<'research'>; projects: CollectionEntry<'projects'>[] }
+const { line, projects } = Astro.props;
+const d = line.data;
+const paper = d.key_paper ? byKey(d.key_paper) : undefined;
+const paperText = paper ? `${paper.title}, ${paper.venue} ${paper.year}` : d.key_paper;
+const paperHref = paper?.href;
+---
+<article class="rv">
+  <span class="mono n">{lineNo(d.order)} · {d.label}</span>
+  <b>{d.title}</b>
+  <span class="d">{d.summary}</span>
+  <ul class="pj">
+    {projects.map((p) => <li><a href={`/projects/${p.id}`}>{p.data.title} <i aria-hidden="true">→</i></a></li>)}
+  </ul>
+  {paperText
+    ? (paperHref ? <a class="mono kp" href={paperHref}>Key paper · {paperText}</a> : <span class="mono kp">Key paper · {paperText}</span>)
+    : null}
+</article>
+<style>
+  article { padding: 26px 0; border-bottom: 1px solid var(--rule); display: flex; flex-direction: column; gap: 10px; }
+  .n { color: var(--g); text-transform: uppercase; }
+  b { font-size: 21px; font-weight: 500; letter-spacing: -.01em; line-height: 1.25; }
+  .d { font-size: 15px; color: var(--mute); flex: 1; }
+  .pj { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 4px; font-weight: 500; }
+  .pj i { font-style: normal; color: var(--g); display: inline-block; transition: transform .2s; }
+  .pj a:hover i { transform: translateX(6px); }
+  .kp { font-size: 11px; color: var(--mute); padding-top: 10px; border-top: 1px solid var(--rule); text-transform: uppercase; }
+</style>

@@ -5,7 +5,7 @@ title: CT and report embeddings for survival prediction in lung cancer
 status: open
 tags: [6 months, Python · PyTorch, Survival analysis, Co-supervision TUM]
 pdf: /files/msc-thesis-ct-report-embeddings.pdf
-apply: mailto (group leader), subject "MSc thesis: CT and report embeddings"
+apply: 'mailto (group leader), subject "MSc thesis: CT and report embeddings"'
 ---
 
 ## Question

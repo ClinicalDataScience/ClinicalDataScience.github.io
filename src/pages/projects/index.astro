@@ -1,0 +1,29 @@
+---
+import Base from '../../layouts/Base.astro';
+import SectionHead from '../../components/SectionHead.astro';
+import ProjectRow from '../../components/ProjectRow.astro';
+import { getResearch, getProjects } from '../../lib/data';
+import { lineNo } from '../../lib/text';
+
+const research = await getResearch();
+const projects = await getProjects();
+---
+<Base title="Projects" description="Projects of the Clinical Data Science group, by research line." figures={projects.map((p) => p.data.figure)}>
+  <section class="ph w">
+    <p class="mono k rv">Projects</p>
+    <h1 class="rv">Projects</h1>
+  </section>
+  {research.map((r) => (
+    <section class="sec w" id={`line-${lineNo(r.data.order)}`}>
+      <SectionHead title={`${lineNo(r.data.order)} · ${r.data.title}`} note={r.data.label} />
+      <p class="sum rv">{r.data.summary}</p>
+      <div class="list">
+        {projects.filter((p) => p.data.research_line === r.data.order).map((p) => <ProjectRow project={p} lineTitle={r.data.title} />)}
+      </div>
+    </section>
+  ))}
+</Base>
+<style>
+  .sum { margin: 18px 0 0; color: var(--mute); max-width: 720px; }
+  .list { margin-top: 24px; }
+</style>

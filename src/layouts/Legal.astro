@@ -1,0 +1,19 @@
+---
+// Frame for the two legal pages. Their text is German, as is usual for these pages in Germany.
+import Base from './Base.astro';
+interface Props { title: string }
+const { title } = Astro.props;
+---
+<Base title={title} lang="de" description={`${title} der Arbeitsgruppe Clinical Data Science, Klinik und Poliklinik für Radiologie, LMU Klinikum.`}>
+  <section class="ph w">
+    <p class="mono k">{title}</p>
+    <h1>{title}</h1>
+  </section>
+  <div class="sec w legal prose"><slot /></div>
+</Base>
+<style>
+  .legal { max-width: 760px; margin-left: 0; }
+  .legal :global(h2) { font-size: 22px; margin: 36px 0 10px; }
+  .legal :global(.draft) { border: 1px dashed var(--g); padding: 14px 18px; border-radius: 3px; color: var(--mute); }
+  .legal :global(.ph-text) { color: var(--g); }
+</style>

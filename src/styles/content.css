@@ -1,0 +1,23 @@
+/* Styles shared by several pages: page intros and rendered Markdown.
+   Tokens come from design/site.css. */
+
+/* page intro (kicker, h1, lead) */
+.ph{padding-top:clamp(40px,7vw,80px)}
+.ph .k{color:var(--g);margin:0 0 18px;text-transform:uppercase}
+.ph h1{margin:0;font-size:clamp(38px,5.4vw,64px);line-height:1.04;letter-spacing:-.035em;font-weight:500;max-width:900px;text-wrap:balance}
+.ph .lead{margin:24px 0 0;font-size:clamp(17px,1.6vw,20px);color:var(--mute);max-width:640px}
+
+/* rendered Markdown */
+.prose a{text-decoration:underline;text-decoration-color:var(--rule);text-underline-offset:3px}
+.prose a:hover{text-decoration-color:currentColor}
+.prose p{margin:0}.prose p+p,.prose p+ul,.prose ul+p{margin-top:12px}
+.prose ul{margin:0;padding-left:18px}.prose li+li{margin-top:6px}
+.prose strong{font-weight:600}
+.prose>p:first-child{font-size:clamp(18px,1.7vw,21px);line-height:1.5;max-width:720px}
+
+/* ## sections as a two-column list: mono label on the left, text on the right */
+.prose .md-sec{display:grid;grid-template-columns:var(--label-col,200px) minmax(0,1fr);gap:0 48px;border-top:1px solid var(--rule);padding:18px 0;max-width:1000px}
+.prose .md-sec h2{font-family:"IBM Plex Mono",monospace;font-size:12px;letter-spacing:.05em;font-weight:400;text-transform:uppercase;color:var(--mute);line-height:1.55;padding-top:4px}
+.prose .md-body{max-width:680px}
+.prose>p:first-child+.md-sec{margin-top:36px}
+@media(max-width:620px){.prose .md-sec{grid-template-columns:1fr;gap:6px}}

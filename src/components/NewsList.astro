@@ -1,0 +1,22 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { render } from 'astro:content';
+import { monthLabel } from '../lib/text';
+interface Props { items: CollectionEntry<'news'>[] }
+const { items } = Astro.props;
+const rendered = await Promise.all(items.map(async (n) => ({ n, Content: (await render(n)).Content })));
+---
+<div class="nw">
+  {rendered.map(({ n, Content }) => (
+    <>
+      <span class="mono">{monthLabel(n.data.date)}</span>
+      <div class="prose"><Content />{n.data.link && <> <a href={n.data.link}>Details</a></>}</div>
+    </>
+  ))}
+</div>
+<style>
+  .nw { display: grid; grid-template-columns: 96px 1fr; gap: 0 20px; }
+  .nw > * { padding: 16px 0; border-bottom: 1px solid var(--rule); }
+  .mono { font-size: 13px; color: var(--mute); padding-top: 19px; }
+  .prose :global(p) { display: inline; font-size: 17px; max-width: none; line-height: 1.55; }
+</style>

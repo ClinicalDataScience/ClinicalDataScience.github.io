@@ -1,0 +1,16 @@
+---
+// A canvas figure from design/figures/. The page must list the same name in its figures prop
+// so that Base.astro loads the module.
+import { FIGURES } from '../lib/figures';
+interface Props { name: string; class?: string }
+const { name, class: cls = 'fig' } = Astro.props;
+const fig = FIGURES[name];
+---
+<div class={cls}><canvas data-figure={name} role="img" aria-label={fig.alt}></canvas></div>
+<style>
+  div { position: relative; }
+  canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+  .fig { height: clamp(260px, 32vw, 380px); margin-top: clamp(20px, 3vw, 32px); }
+  .fig2 { flex: 1 1 100%; height: clamp(220px, 26vw, 300px); }
+  .figp { flex: 2 1 560px; height: clamp(220px, 22vw, 260px); }
+</style>

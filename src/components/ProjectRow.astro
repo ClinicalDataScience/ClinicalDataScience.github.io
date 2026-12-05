@@ -1,0 +1,28 @@
+---
+// A project in a list: line, title, subtitle, teaser, link, and its figure on the right.
+import type { CollectionEntry } from 'astro:content';
+import Figure from './Figure.astro';
+import { teaser, lineNo } from '../lib/text';
+interface Props { project: CollectionEntry<'projects'>; lineTitle: string; showFigure?: boolean }
+const { project, lineTitle, showFigure = true } = Astro.props;
+const d = project.data;
+---
+<article class="rv">
+  <div class="t">
+    <p class="mono n">{lineNo(d.research_line)} · {lineTitle}</p>
+    <h3><a href={`/projects/${project.id}`}>{d.title}</a></h3>
+    <p class="sub">{d.subtitle}</p>
+    <p class="tz">{teaser(project.body)}</p>
+    <a class="more" href={`/projects/${project.id}`}>Project page →</a>
+  </div>
+  {showFigure && d.figure && <Figure name={d.figure} class="figp" />}
+</article>
+<style>
+  article { display: flex; flex-wrap: wrap; gap: 20px 48px; align-items: center; padding: 28px 0; border-top: 1px solid var(--rule); }
+  article:last-child { border-bottom: 1px solid var(--rule); }
+  .t { flex: 1 1 300px; }
+  .n { color: var(--g); margin: 0 0 10px; text-transform: uppercase; }
+  h3 { margin: 0; font-size: 24px; font-weight: 500; letter-spacing: -.015em; line-height: 1.2; }
+  .sub { margin: 6px 0 0; color: var(--mute); }
+  .tz { margin: 12px 0 0; font-size: 15px; color: var(--mute); max-width: 440px; }
+</style>

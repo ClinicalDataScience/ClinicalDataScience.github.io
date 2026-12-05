@@ -1,0 +1,22 @@
+---
+import { site } from '../lib/site';
+const path = Astro.url.pathname.replace(/\/$/, '') || '/';
+const items = [
+  { href: '/#research', label: 'Research' },
+  { href: '/projects', label: 'Projects' },
+  { href: '/team', label: 'Team' },
+  { href: '/publications', label: 'Publications' },
+  { href: '/#news', label: 'News' },
+];
+const current = (href: string) => (href !== '/' && (path === href || path.startsWith(href + '/')) ? 'page' : undefined);
+---
+<header class="w">
+  <a class="brand" href="/" aria-label={`${site.name}, home`}>
+    <svg width="34" height="22" viewBox="0 0 34 22" aria-hidden="true"><path d="M0 3H12C20 3 20 11 28 11M0 11H28M0 19H12C20 19 20 11 28 11" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="29" cy="11" r="4" fill="var(--g)"/></svg>
+    <span><b>{site.name}</b><span class="mono">LMU KLINIKUM · RADIOLOGY</span></span>
+  </a>
+  <nav aria-label="Main">
+    {items.map((i) => <a href={i.href} aria-current={current(i.href)}>{i.label}</a>)}
+    <a class="j" href="/join" aria-current={current('/join')}>Join us</a>
+  </nav>
+</header>

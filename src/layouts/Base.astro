@@ -1,0 +1,51 @@
+---
+// Page frame: fonts (self-hosted), tokens, header, footer, scroll reveals and the figures a page mounts.
+import '@fontsource/instrument-sans/400.css';
+import '@fontsource/instrument-sans/500.css';
+import '@fontsource/instrument-sans/600.css';
+import '@fontsource/ibm-plex-mono/400.css';
+import '@fontsource/ibm-plex-mono/500.css';
+import '../../design/site.css';
+import '../styles/content.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { site } from '../lib/site';
+import { figureScripts, SITE_JS } from '../lib/figures';
+
+interface Props {
+  title?: string;
+  description?: string;
+  figures?: (string | null | undefined)[];
+  lang?: string;
+  noindex?: boolean;
+}
+const { title, description = site.lead, figures = [], lang = 'en', noindex = false } = Astro.props;
+const fullTitle = title ? `${title} · ${site.name}` : site.name;
+const scripts = figureScripts(figures);
+const canonical = new URL(Astro.url.pathname, Astro.site);
+---
+<!DOCTYPE html>
+<html lang={lang}>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{fullTitle}</title>
+<meta name="description" content={description}>
+<link rel="canonical" href={canonical}>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+{noindex && <meta name="robots" content="noindex">}
+<meta property="og:title" content={fullTitle}>
+<meta property="og:description" content={description}>
+<meta property="og:type" content="website">
+</head>
+<body>
+<Header />
+<main id="top">
+  <slot />
+</main>
+<Footer />
+<script is:inline src={SITE_JS}></script>
+{scripts.map((src) => <script is:inline src={src}></script>)}
+{scripts.length > 0 && <script is:inline>CDS.mountAll();</script>}
+</body>
+</html>

@@ -1,0 +1,67 @@
+---
+// One page per file in content/projects/. Body: first paragraph as lead, then the ## sections.
+// The side column shows people, partners, funding, links and key papers from the frontmatter.
+import { render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Figure from '../../components/Figure.astro';
+import Publication from '../../components/Publication.astro';
+import { getProjects, getTeam, lineTitles } from '../../lib/data';
+import { lineNo, linkLabel, href, teaser } from '../../lib/text';
+import { byKey } from '../../lib/bib';
+
+export async function getStaticPaths() {
+  const projects = await getProjects();
+  return projects.map((project) => ({ params: { slug: project.id }, props: { project } }));
+}
+const { project } = Astro.props;
+const d = project.data;
+const { Content } = await render(project);
+const titles = await lineTitles();
+const team = await getTeam();
+const people = d.people.map((r) => team.find((t) => t.id === r.id)!).filter(Boolean);
+const papers = d.key_papers.map((k) => {
+  const p = byKey(k);
+  if (!p) throw new Error(`content/projects/${project.id}.md: key_papers names ${k}, which is not in publications.bib`);
+  return p;
+});
+const status = { active: 'Active', completed: 'Completed', planned: 'Planned' }[d.status];
+---
+<Base title={d.title} description={teaser(project.body)} figures={[d.figure]}>
+  <section class="ph w">
+    <p class="mono k rv"><a href="/projects">Project</a> · {lineNo(d.research_line)} · {titles[d.research_line]}</p>
+    <h1 class="rv">{d.title}</h1>
+    <p class="lead rv">{d.subtitle}</p>
+  </section>
+  {d.figure && <div class="w"><Figure name={d.figure} /></div>}
+
+  <div class="sec w pg">
+    <article class="prose rv"><Content /></article>
+    <aside class="meta rv">
+      <dl>
+        <dt class="mono">Status</dt><dd>{status}{d.since && `, since ${d.since}`}</dd>
+        {people.length > 0 && <><dt class="mono">People</dt><dd>{people.map((p) => <a href={`/team#${p.id}`}>{p.data.name}</a>)}</dd></>}
+        {d.partners.length > 0 && <><dt class="mono">Partners</dt><dd>{d.partners.map((p) => <span>{p}</span>)}</dd></>}
+        {d.funding && <><dt class="mono">Funding</dt><dd><span>{d.funding}</span></dd></>}
+        {Object.keys(d.links).length > 0 && <><dt class="mono">Links</dt><dd>{Object.entries(d.links).map(([k, u]) => <a href={href(u)}>{linkLabel(k)} →</a>)}</dd></>}
+      </dl>
+    </aside>
+  </div>
+
+  {papers.length > 0 && (
+    <section class="sec w">
+      <div class="hd"><h2>Key papers</h2></div>
+      {papers.map((p) => <Publication pub={p} authors />)}
+    </section>
+  )}
+</Base>
+<style>
+  .k a:hover { color: var(--ink); }
+  .pg { display: grid; grid-template-columns: minmax(0, 1fr) 280px; gap: 40px 64px; margin-top: clamp(48px, 6vw, 80px); }
+  @media (max-width: 960px) { .pg { grid-template-columns: 1fr; } }
+  .meta { align-self: start; position: sticky; top: 24px; }
+  dl { margin: 0; }
+  dt { color: var(--mute); text-transform: uppercase; padding-top: 14px; border-top: 1px solid var(--rule); }
+  dd { margin: 4px 0 16px; display: flex; flex-direction: column; gap: 4px; font-size: 15px; }
+  dd a { color: var(--g); }
+  dd a:hover { color: var(--ink); }
+</style>

@@ -1,0 +1,16 @@
+---
+import type { Pub } from '../lib/bib';
+import { authorList } from '../lib/bib';
+interface Props { pub: Pub; authors?: boolean }
+const { pub, authors = false } = Astro.props;
+---
+<div class="pub">
+  {pub.href ? <a href={pub.href}><b>{pub.title}</b></a> : <b>{pub.title}</b>}
+  {authors && pub.authors.length > 0 && <span class="au">{authorList(pub.authors)}</span>}
+  <span>{[pub.venue, pub.year].filter(Boolean).join(' · ')}</span>
+</div>
+<style>
+  .pub { padding: 16px 0; border-bottom: 1px solid var(--rule); display: flex; flex-direction: column; gap: 2px; }
+  b { font-weight: 500; display: block; line-height: 1.4; }
+  span { font-size: 14px; color: var(--mute); }
+</style>

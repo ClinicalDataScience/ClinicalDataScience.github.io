@@ -1,0 +1,73 @@
+---
+// Open topics from content/join/ (status: open), intro and "Other ways in" from content/site.yml.
+import { render } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import SectionHead from '../components/SectionHead.astro';
+import { site } from '../lib/site';
+import { getTopics, getTeam } from '../lib/data';
+
+const topics = await getTopics();
+const leader = (await getTeam()).find((p) => p.data.order === 1);
+const items = await Promise.all(topics.map(async (t) => {
+  const { Content } = await render(t);
+  // apply: 'mailto (group leader), subject "..."' -> an email to the group leader with that subject
+  const subject = /subject\s+"([^"]+)"/.exec(t.data.apply || '')?.[1] ?? `${t.data.type}: ${t.data.title}`;
+  const mail = leader?.data.email ? `mailto:${leader.data.email}?subject=${encodeURIComponent(subject)}` : null;
+  return { t, Content, mail };
+}));
+const j = site.join;
+---
+<Base title="Join us" description={j.lead}>
+  <section class="ph w">
+    <p class="mono k rv">{j.kicker}</p>
+    <h1 class="rv">{j.title}</h1>
+    <p class="lead rv">{j.lead}</p>
+  </section>
+
+  <section class="sec w" id="topics">
+    <SectionHead title="Open topics" note={`${topics.length} open`} />
+    {topics.length === 0 && <p class="none">No open topics at the moment.</p>}
+    {items.map(({ t, Content, mail }) => (
+      <article class="topic rv" id={t.id}>
+        <div>
+          <p class="mono k">{[t.data.type, t.data.project].filter(Boolean).join(' · ')}</p>
+          <h3>{t.data.title}</h3>
+          {t.data.tags.length > 0 && <div class="tags mono">{t.data.tags.map((x) => <span>{x}</span>)}</div>}
+          <div class="prose body"><Content /></div>
+        </div>
+        <aside class="side">
+          {mail && <a class="btn p" href={mail}>Apply by email <span aria-hidden="true">→</span></a>}
+          {t.data.pdf && <a class="btn" href={t.data.pdf}>Proposal, PDF <span aria-hidden="true">↓</span></a>}
+          {j.apply_note && <p class="mono">{j.apply_note}</p>}
+        </aside>
+      </article>
+    ))}
+  </section>
+
+  {j.other_ways.length > 0 && (
+    <section class="sec w">
+      <SectionHead title="Other ways in" />
+      <div class="ways">
+        {j.other_ways.map((w) => <div class="rv"><span class="mono">{w.label}</span><b>{w.title}</b><p>{w.text}</p></div>)}
+      </div>
+    </section>
+  )}
+</Base>
+<style>
+  .none { color: var(--mute); }
+  .topic { display: grid; grid-template-columns: minmax(0, 1fr) 280px; gap: 32px 64px; padding-top: 28px; }
+  @media (max-width: 860px) { .topic { grid-template-columns: 1fr; } }
+  .k { color: var(--g); margin: 0 0 12px; text-transform: uppercase; }
+  h3 { margin: 0; font-size: clamp(24px, 2.6vw, 30px); font-weight: 500; letter-spacing: -.02em; line-height: 1.15; max-width: 640px; }
+  .tags { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0 0; }
+  .tags span { border: 1px solid var(--rule); border-radius: 2px; padding: 3px 8px; color: var(--mute); text-transform: uppercase; }
+  .body { margin-top: 28px; max-width: 720px; --label-col: 120px; }
+  .body :global(.md-sec) { gap: 0 24px; padding: 16px 0; }
+  .side { display: flex; flex-direction: column; gap: 12px; align-self: start; position: sticky; top: 24px; }
+  .side .mono { color: var(--mute); margin-top: 8px; text-transform: uppercase; }
+  .ways { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 0 32px; }
+  .ways div { padding: 26px 0; border-bottom: 1px solid var(--rule); }
+  .ways b { display: block; font-size: 21px; font-weight: 500; letter-spacing: -.01em; margin: 10px 0 8px; }
+  .ways p { margin: 0; font-size: 15px; color: var(--mute); }
+  .ways .mono { color: var(--g); text-transform: uppercase; }
+</style>

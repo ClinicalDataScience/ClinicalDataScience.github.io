@@ -5,8 +5,24 @@ hero: Learning from the data hospitals already have.
 lead: >-
   We build and test AI on routine clinical data: images, reports and longitudinal
   patient records. The aim is evidence that holds in real care, not only on benchmarks.
-hero_figure: null   # open: see design/FIGURES-HANDOFF.md
+hero_figure: evidence
 links:
   github: https://github.com/ClinicalDataScience
   scholar: null
   contact: null
+
+# Join page: intro and the "Other ways in" list. Open topics are files in join/.
+join:
+  kicker: Join us
+  title: Work on routine clinical data.
+  lead: >-
+    We supervise Master's theses and doctoral projects. Every project uses real data from
+    LMU University Hospital, and the data stay inside the hospital.
+  apply_note: Send a CV, transcript and a few lines on why this topic.
+  other_ways:
+    - label: Master's
+      title: Your own topic
+      text: If your idea fits one of our research lines, write to us with a short outline.
+    - label: Doctoral
+      title: Dr. med. and PhD
+      text: Positions and doctoral topics are posted on this page when they open.

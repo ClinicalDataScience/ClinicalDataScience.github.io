@@ -1,0 +1,14 @@
+---
+import { site } from '../lib/site';
+const l = site.links;
+---
+<footer><div class="w">
+  <div><b>{site.name}</b><br>{site.unit}</div>
+  <nav aria-label="Footer">
+    {l.github && <a href={l.github}>GitHub</a>}
+    {l.scholar && <a href={l.scholar}>Google Scholar</a>}
+    {l.contact && <a href={l.contact}>Contact</a>}
+    <a href="/impressum">Impressum</a>
+    <a href="/datenschutz">Datenschutz</a>
+  </nav>
+</div></footer>
