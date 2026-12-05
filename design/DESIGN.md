@@ -17,7 +17,7 @@ Type: Instrument Sans 400/500/600 for text; IBM Plex Mono 400/500 for labels (12
 ## Figures
 Every figure is a module in `figures/` and appears in `gallery.html`.
 
-**Contract.** `CDS.figures.<name> = { build(W, H) -> state, draw(ctx, state, s, W, H) }`. `stage.js` handles device pixel ratio, resizing, start on first scroll into view, pausing off-screen, dark mode, and reduced motion. `s` is seconds since start; under `prefers-reduced-motion` it is 99, so `draw` must give a complete still at large `s`. Colours come from `CDS.col` (`ink`, `g`, `mute`, `bg`, `soft`). Helpers: `CDS.clamp`, `CDS.ease`, `CDS.bez`, `CDS.along`, `CDS.MONO`. Mount with `<canvas data-figure="name">` and `CDS.mountAll()`.
+**Contract.** `CDS.figures.<name> = { build(W, H) -> state, draw(ctx, state, s, W, H) }`. `stage.js` handles device pixel ratio, resizing, start on first scroll into view, pausing off-screen, dark mode, and reduced motion. `s` is seconds since start; under `prefers-reduced-motion` it is 99, so `draw` must give a complete still at large `s`. Colours come from `CDS.col` (`ink`, `g`, `mute`, `bg`, `soft`). Helpers: `CDS.clamp`, `CDS.ease`, `CDS.bez`, `CDS.along`, `CDS.MONO`. Mount with `<canvas data-figure="name">` and `CDS.mountAll()`. On the site, `src/components/Figure.astro` places the canvas and `src/layouts/Base.astro` loads `stage.js`, then `_sketch.js` if needed, then only the figures the page uses. A figure ships once it is listed in `src/lib/figure-names.mjs` and `src/lib/figures.ts`; sketches (`r1-*` to `r4-*`) and `ct-report.js` stay in the gallery.
 
 **Style, as set by the approved smartCCC timelines figure.**
 - Hairlines in ink at 25 % opacity, 1 px. Events as small circles: hollow ink or filled green.
@@ -39,7 +39,7 @@ Every figure is a module in `figures/` and appears in `gallery.html`.
 
 **Round 1 contrast set.** Eight rough sketches at the top of the gallery. Each keeps the timelines figure and changes one thing: A abstraction (anatomy drawn in hairlines), B subject (one moment, no time axis), C scale (one patient), D vocabulary (pixel grid), E composition (two halves and a link), F density, G motion (scan line), H message (model finds the nodule). Shared helpers for sketches are in `figures/_sketch.js`.
 
-| `evidence` | refined from sketch I; approved 5 Dec 2026 | hero (wired into `index.html`) |
+| `evidence` | refined from sketch I; approved 5 Dec 2026 | hero (`hero_figure` in `content/site.yml`) |
 | `embeddings` | refined from sketch L; approved 5 Dec 2026 | research line 02 as a whole, and the AI-BAY-HEALTH project |
 | `cases` | refined from sketch N; approved 5 Dec 2026 | autoPET project |
 | `modelToData` | refined from sketch P; approved 5 Dec 2026 | research line 03 and the thoracic imaging project |
@@ -51,7 +51,7 @@ Every figure is a module in `figures/` and appears in `gallery.html`.
 | `r4ThreeModels` (S), `r4Braid` (T) | set aside (round 4): "i don't fully agree with either"; line 02 reuses `embeddings` | none |
 | `r3Domains` (M), `r3Screening` (O), `r3Weave` (R) | set aside (not picked in round 3) | none |
 
-**Slots changed.** On 5 Dec the research lines in `content/research/` were merged from five to three: 01 Real-world oncology data, 02 Multimodal AI and evaluation (AI-BAY-HEALTH, autoPET, clinical agents), 03 AI in thoracic imaging. The slot table in `FIGURES-HANDOFF.md` (02 to 05) predates this. Round 3 therefore proposes figures per project (AI-BAY-HEALTH, autoPET, clinical agents) and for the thoracic line; Michael decided on 5 Dec that line 02 as a whole reuses the AI-BAY-HEALTH figure (`embeddings`).
+**Slots changed.** On 5 Dec the research lines in `content/research/` were merged from five to three: 01 Real-world oncology data, 02 Multimodal AI and evaluation (AI-BAY-HEALTH, autoPET, clinical agents), 03 AI in thoracic imaging. The earlier slot table (02 to 05, in the internal figures handoff) predates this. Round 3 therefore proposes figures per project (AI-BAY-HEALTH, autoPET, clinical agents) and for the thoracic line; Michael decided on 5 Dec that line 02 as a whole reuses the AI-BAY-HEALTH figure (`embeddings`).
 
 ## Figure principles
 **Status: confirmed by Michael on 5 Dec 2026** ("Yes, go ahead", after reading the list). Sources: his sort of round 1 (A, C, D, F, H feel right; B nice but second to D; E and G left out), his reasons for E and G, and his notes on round 2.

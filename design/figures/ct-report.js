@@ -1,7 +1,7 @@
 /* Hero candidate "CT and report". A chest CT slice as a point grid, revealed by a scan line;
    one finding in the lung is linked by a green curve to a marked phrase in the radiology report.
    Status: placeholder hero, not liked (Dec 2026). Michael cannot yet say why; finding out is part of the figure brief.
-   Kept as a reference for what to avoid; see design/FIGURES-HANDOFF.md. */
+   Kept as a reference for what to avoid; see the principles in design/DESIGN.md. */
 (() => {
 const { clamp, bez, MONO } = CDS;
 CDS.figures.ctReport = {
