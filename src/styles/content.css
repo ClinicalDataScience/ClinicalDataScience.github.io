@@ -4,7 +4,7 @@
 /* page intro (kicker, h1, lead) */
 .ph{padding-top:clamp(40px,7vw,80px)}
 .ph .k{color:var(--g);margin:0 0 18px;text-transform:uppercase}
-.ph h1{margin:0;font-size:clamp(38px,5.4vw,64px);line-height:1.04;letter-spacing:-.035em;font-weight:500;max-width:900px;text-wrap:balance}
+.ph h1{margin:0;font-size:clamp(32px,4.2vw,50px);line-height:1.08;letter-spacing:-.03em;font-weight:500;max-width:900px;text-wrap:balance}
 .ph .lead{margin:24px 0 0;font-size:clamp(17px,1.6vw,20px);color:var(--mute);max-width:640px}
 
 /* rendered Markdown */

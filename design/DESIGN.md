@@ -12,7 +12,7 @@ Design lives in `design/`; copy lives in `content/`. Nothing in this folder cont
 | `--soft` | #F2F5F2 | #141C18 | feature boxes |
 | `--rule` | #DDE3DE | #26302B | dividers |
 
-Type: Instrument Sans 400/500/600 for text; IBM Plex Mono 400/500 for labels (12 px, letter-spacing .05em, uppercase). Layout: one column, 1200 px max, hairline rules, sections stack on phones. Wordmark: three lines converging into a green dot.
+Type: Instrument Sans 400/500/600 for text; IBM Plex Mono 400/500 for labels (12 px, letter-spacing .05em, uppercase). Layout: one column, 1200 px max, hairline rules, sections stack on phones. Logo: `brand/cds-logo-black-teal.png` (original, 1716 × 811), shown in the header at 44 px height from `public/brand/cds-logo.png` and, in dark mode, `public/brand/cds-logo-dark.png` (black letters recoloured to the dark-mode ink #E6ECE8; the teal wave #2AA198 unchanged). The earlier wordmark (three lines converging into a green dot) remains only as the favicon.
 
 ## Figures
 Every figure is a module in `figures/` and appears in `gallery.html`.
