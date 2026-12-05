@@ -1,0 +1,5 @@
+# DOIs that scripts/update-publications.mjs must never add to publications.bib.
+# One DOI per line; text after # is a note. Typical reasons: the preprint of a paper that is
+# already in the bib under another title, or a work that does not belong on the site.
+10.48550/arxiv.2306.05997  # preprint of "German CheXpert Chest X-ray Radiology Report Labeler" (RöFo 2024)
+10.48550/arxiv.2311.01349  # preprint of "Preventing Sensitive Information Leakage via Post-hoc Orthogonalization" (2025)
