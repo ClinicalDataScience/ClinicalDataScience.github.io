@@ -1,6 +1,5 @@
 ---
 name: Sarah Schläger
-affiliation: Radiology
+affiliation: Department of Radiology, LMU University Hospital
 order: 10
 ---
-<!-- verify with Michael: Sarah Schläger's title, institution and a link -->

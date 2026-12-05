@@ -31,7 +31,9 @@ const collaborators = await getCollaborators();
       <ul class="co">
         {collaborators.map((c) => (
           <li class="rv">
-            {c.data.url ? <a href={c.data.url}><b>{c.data.name}</b> <i aria-hidden="true">↗</i></a> : <b>{c.data.name}</b>}
+            {c.data.logo
+              ? <a class="lg" href={c.data.url} aria-label={c.data.name}><span class="logo" role="img" aria-label={c.data.name} style={`--logo:url(${c.data.logo});--ar:${c.data.logo_aspect}`}></span> <i aria-hidden="true">↗</i></a>
+              : c.data.url ? <a href={c.data.url}><b>{c.data.name}</b> <i aria-hidden="true">↗</i></a> : <b>{c.data.name}</b>}
             {c.data.affiliation && <span>{c.data.affiliation}</span>}
           </li>
         ))}
@@ -45,4 +47,8 @@ const collaborators = await getCollaborators();
   .co b { font-weight: 600; }
   .co i { font-style: normal; color: var(--g); }
   .co span { font-size: 14px; color: var(--mute); }
+  /* Partner logos as a single-colour silhouette in the text colour, so they work in light and dark mode. */
+  .co .lg { display: inline-flex; align-items: center; gap: 6px; }
+  .co .logo { display: inline-block; height: 20px; aspect-ratio: var(--ar); background: var(--ink); -webkit-mask: var(--logo) left center / contain no-repeat; mask: var(--logo) left center / contain no-repeat; }
+  .co .lg:hover .logo { background: var(--g); }
 </style>

@@ -9,6 +9,7 @@ people: [ingrisch, topalis]
 partners:
   - Prof. Stefanie Remmele, HAW Landshut
   - deepc
+funding: Central Innovation Programme for SMEs (ZIM), German Federal Ministry for Economic Affairs and Energy
 links:
   partner: https://www.deepc.ai/
 figure: null

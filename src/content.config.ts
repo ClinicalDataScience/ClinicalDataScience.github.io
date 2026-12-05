@@ -76,6 +76,8 @@ const collaborators = defineCollection({
     name: z.string(),
     affiliation: z.string().optional(),
     url: z.string().url().optional(),
+    logo: z.string().optional(),
+    logo_aspect: z.number().default(4),
     order: z.number(),
   }),
 });

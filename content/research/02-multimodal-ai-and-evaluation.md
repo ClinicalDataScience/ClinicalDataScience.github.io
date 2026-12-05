@@ -3,7 +3,7 @@ order: 2
 label: AI-BAY-HEALTH · autoPET
 title: Multimodal AI and evaluation
 summary: Foundation models that read images and reports together (AI-BAY-HEALTH), PET/CT lesion segmentation with the autoPET challenge, and LLM agents for tumour board preparation. Each is tested on routine data, beyond a leaderboard score.
-projects: [ai-bay-health, autopet, clinical-agents, ai-safety, muscle-mri]
+projects: [ai-bay-health, autopet, clinical-agents, ai-safety, nmd-segmentation]
 key_paper: dexlAutoPET3ChallengeAutomated2027
 figure: embeddings
 ---
