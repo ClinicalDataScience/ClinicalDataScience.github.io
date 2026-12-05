@@ -51,7 +51,6 @@ Within these:
 - **AI on-site.** smartCCC runs an AI agent on-site: a local language model answers questions about the cohort in natural language, using purpose-built query tools, and no data leaves the hospital network. The same record is the basis for our work on [clinical agents](clinical-agents).
 
 <!-- claims bank IDs used above: G2, A4, R4, A1 (all "To verify"). Not from the bank: the body composition study. -->
-<!-- verify with Michael: whether the body composition study may be named before publication -->
 
 ## Governance
 

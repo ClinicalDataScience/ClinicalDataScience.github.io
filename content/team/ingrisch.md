@@ -12,8 +12,6 @@ links:
 ---
 Professor of Clinical Data Science in Radiology at LMU University Hospital Munich. Physicist by training; came to radiology through quantitative MRI.
 
-<!-- verify with Michael: every entry below is taken from the earlier website draft; dates, titles and wording are unchecked -->
-
 ## CV
 
 - **Since 2022.** Professor (W2, tenure track) of Clinical Data Science in Radiology, LMU University Hospital Munich.
@@ -28,7 +26,15 @@ Professor of Clinical Data Science in Radiology at LMU University Hospital Munic
 - Co-speaker, [BZKF Lighthouse *Local Therapies*](https://bzkf.de/f/forschung/leuchttuerme/lokale-therapien/), Bavarian Cancer Research Center (since 2025).
 - Co-organiser, [autoPET](autopet) challenge series at MICCAI (since 2022).
 - Steering committee, AI-HUB@LMU, representing the Medical Faculty (since 2024).
-- Scientific lead, MediKI; steering committee, CORE.
+
+## Hospital and faculty
+
+- Steering Committee Digital Transformation, LMU University Hospital (member since its founding in 2026).
+- Steering Committee, CORE, the hospital's computing centre for AI research.
+- Scientific lead, MediKI, local language models at LMU University Hospital.
+- Research Commission, Medical Faculty.
+- Selection Committee, Munich Clinician Scientist Program (MCSP).
+- Commission for Good Scientific Practice, Medical Faculty (deputy chair).
 
 ## Fellowships
 

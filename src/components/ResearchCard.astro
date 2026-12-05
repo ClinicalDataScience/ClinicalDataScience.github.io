@@ -24,14 +24,16 @@ const label = paper ? `Key paper · ${paper.venue} ${paper.year}` : d.key_paper 
   )}
 </article>
 <style>
-  article { padding: 26px 0; border-bottom: 1px solid var(--rule); display: flex; flex-direction: column; gap: 10px; }
+  /* One pillar: a light tinted panel. On wide screens the five rows (label, title, summary, projects,
+     key paper) line up across all three pillars through the parent grid (subgrid, see index.astro). */
+  article { background: color-mix(in srgb, var(--soft) 55%, var(--bg)); border-radius: 4px; padding: 24px clamp(20px, 2vw, 28px) 26px; display: grid; grid-row: span 5; grid-template-rows: subgrid; row-gap: 10px; align-content: start; }
   .n { color: var(--g); text-transform: uppercase; }
   b { font-size: 21px; font-weight: 500; letter-spacing: -.01em; line-height: 1.25; }
-  .d { font-size: 15px; color: var(--mute); flex: 1; }
-  .pj { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 4px; font-weight: 500; }
+  .d { font-size: 15px; color: var(--mute); }
+  .pj { list-style: none; margin: 6px 0 0; padding: 12px 0 0; border-top: 1px solid var(--rule); display: flex; flex-direction: column; gap: 4px; font-weight: 500; align-self: start; }
   .pj i { font-style: normal; color: var(--g); display: inline-block; transition: transform .2s; }
   .pj a:hover i { transform: translateX(6px); }
-  .kp { padding-top: 10px; border-top: 1px solid var(--rule); display: flex; flex-direction: column; gap: 4px; }
+  .kp { margin-top: 6px; padding-top: 12px; border-top: 1px solid var(--rule); display: flex; flex-direction: column; gap: 4px; align-self: end; }
   .kp .mono { font-size: 11px; color: var(--mute); text-transform: uppercase; }
   .kp a, .kp span:not(.mono) { font-size: 14px; color: var(--mute); line-height: 1.4; }
   .kp a:hover { color: var(--g); }

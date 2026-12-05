@@ -34,8 +34,6 @@ Do frozen foundation-model embeddings of the baseline chest CT and its German ra
 - **Encoders.** Public encoders first, the consortium's encoders as soon as they are released.
 - **Evaluation.** Temporal split. C-index, time-dependent AUC, calibration, and confidence intervals for the gain over the clinical baseline.
 
-<!-- verify before publishing: "about 6,500 lung cancer patients" -->
-
 Reports often state the extent of disease, so text embeddings partly encode stage. The question is therefore the gain over the clinical baseline, not the stand-alone performance.
 
 ## Scope

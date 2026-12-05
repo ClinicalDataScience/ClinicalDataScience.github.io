@@ -25,9 +25,7 @@ The chest radiograph is the most frequent examination in radiology, and chest CT
 
 The current focus is lung cancer screening with low-dose CT. AI tools for screening are mostly evaluated on private datasets or on public ones with inconsistent annotations, so results are hard to reproduce and to compare.
 
-Together with Université Laval in Québec we built LUCQUE, a dataset for independent evaluation of such tools ([preprint, arXiv 2026](https://arxiv.org/abs/2611.12817)). It holds 1,678 baseline screening CTs from 1,678 participants, with expert segmentations of 1,776 lung nodules and 60 cysts and lesion characteristics based on Lung-RADS. Access follows a model-to-data approach: the code of the user runs on the platform that hosts the data, and the images stay where they are.
-
-<!-- verify with Katharina: wording of the group's role in LUCQUE (shared first author Johanna Topalis, last author Katharina Jeblick), and whether further current projects should be named. Source: arXiv abstract only; preprint, not peer reviewed. -->
+LUCQUE is a dataset for the independent evaluation of such tools, built with Université Laval in Québec and driven on our side by Katharina Jeblick and Johanna Topalis ([preprint, arXiv 2026](https://arxiv.org/abs/2611.12817)). It holds 1,678 baseline screening CTs from 1,678 participants, with expert segmentations of 1,776 lung nodules and 60 cysts and lesion characteristics based on Lung-RADS. Access follows a model-to-data approach: the code of the user runs on the platform that hosts the data, and the images stay where they are.
 
 ## Status
 
