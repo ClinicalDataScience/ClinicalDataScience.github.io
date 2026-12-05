@@ -24,7 +24,7 @@ const localPaths = [];
 
 for (const f of files.sort()) {
   const text = fs.readFileSync(f, 'utf8');
-  for (const m of text.matchAll(/%%/g)) markers.push(`${rel(f)}:${lineOf(text, m.index)}`);
+  markers.push(...new Set([...text.matchAll(/%%/g)].map((m) => `${rel(f)}:${lineOf(text, m.index)}`)));
   for (const m of text.matchAll(/<!--\s*([\s\S]*?)-->/g)) {
     if (/^(verify|TODO)/i.test(m[1])) open.push(`${rel(f)}:${lineOf(text, m.index)}  ${m[1].replace(/\s+/g, ' ').trim()}`);
   }
