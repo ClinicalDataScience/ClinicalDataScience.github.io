@@ -6,8 +6,8 @@ research_line: 3
 order: 1
 status: active
 people: [jeblick, topalis]
+clinicians: [sabel]
 partners:
-  - Prof. Dr. Bastian Sabel, Thoracic Imaging, Department of Radiology, LMU University Hospital
   - Comprehensive Pneumology Center Munich (CPC-M), German Center for Lung Research (DZL)
   - Université Laval, Québec (IUCPQ research centre)
 links:

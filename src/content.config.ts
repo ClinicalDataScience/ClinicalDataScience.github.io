@@ -33,6 +33,8 @@ const projects = defineCollection({
     status: z.enum(['active', 'completed', 'planned']),
     since: z.number().int().optional(),
     people: z.array(reference('team')).default([]),
+    // Clinicians from content/collaborators/ who work on the project; listed under People after the team.
+    clinicians: z.array(reference('collaborators')).default([]),
     partners: z.array(z.string()).default([]),
     funding: z.string().optional(),
     links: z.record(z.string(), z.string()).default({}),
