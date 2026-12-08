@@ -1,7 +1,7 @@
 ---
 title: Fully funded PhD positions 2027
 organisation: Munich Center for Machine Learning (MCML)
-status: open
+status: closed
 deadline: 2026-12-07
 deadline_note: 09:00 CET
 url: https://mcml.ai/opportunities/for-phd-applicants/phd2027/
