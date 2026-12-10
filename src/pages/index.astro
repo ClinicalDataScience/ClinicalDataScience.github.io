@@ -23,6 +23,9 @@ const team = (await getTeam()).filter((p) => p.data.status === 'current');
 const topics = await getTopics();
 const words = ['NO', 'ONE', 'TWO', 'THREE', 'FOUR', 'FIVE'];
 const figures = [site.hero_figure, ...projects.map((p) => p.data.figure)];
+// Kicker: "Department of Radiology" links to the department website.
+const DEPT = 'Department of Radiology';
+const kicker = site.kicker.split(DEPT);
 // "Open now" line under the hero: open PhD calls (until their deadline) and open topics. Hidden when nothing is open.
 const short = (d: string) => new Date(d + 'T12:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
 const openNow = [
@@ -36,7 +39,7 @@ const openNow = [
 ---
 <Base figures={figures}>
   <section class="hero w">
-    <p class="mono k rv">{site.kicker}</p>
+    <p class="mono k rv">{kicker.map((part, i) => <>{i > 0 && <a href={site.unit_url}>{DEPT}</a>}{part}</>)}</p>
     <h1 class="rv">{site.hero}</h1>
     <p class="lead rv">{site.lead}</p>
     {openNow.length > 0 && (
@@ -88,6 +91,8 @@ const openNow = [
 <style>
   .hero { padding-top: clamp(40px, 7vw, 80px); }
   .hero .k { color: var(--g); margin: 0 0 18px; text-transform: uppercase; }
+  .hero .k a { color: inherit; text-decoration: underline; text-decoration-color: color-mix(in srgb, currentColor 40%, transparent); text-underline-offset: 3px; }
+  .hero .k a:hover { text-decoration-color: currentColor; }
   .hero h1 { margin: 0; font-size: clamp(32px, 4.4vw, 54px); line-height: 1.08; letter-spacing: -.03em; font-weight: 500; max-width: 820px; text-wrap: balance; }
   .hero .lead { margin: 24px 0 0; font-size: clamp(17px, 1.6vw, 20px); color: var(--mute); max-width: 640px; }
   .now { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 20px; margin-top: 28px; padding: 14px 0; border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); max-width: 820px; }

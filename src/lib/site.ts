@@ -9,6 +9,7 @@ const intro = z.object({ kicker: z.string(), title: z.string(), lead: z.string()
 const schema = z.object({
   name: z.string(),
   unit: z.string(),
+  unit_url: z.string().url(),
   kicker: z.string(),
   hero: z.string(),
   lead: z.string(),

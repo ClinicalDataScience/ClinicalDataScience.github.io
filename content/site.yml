@@ -1,6 +1,8 @@
 name: Clinical Data Science
 unit: Department of Radiology, LMU University Hospital, LMU Medizin, Ludwig-Maximilians-Universität München
-kicker: Research group · LMU University Hospital Munich
+# Department website: linked from the header label and from "Department of Radiology" in the kicker
+unit_url: https://www.lmu-klinikum.de/radiologie
+kicker: Research group · Department of Radiology · LMU University Hospital Munich
 hero: Learning from the data hospitals already have.
 lead: >-
   We build and test AI on routine clinical data: images, reports and longitudinal

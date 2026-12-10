@@ -11,13 +11,15 @@ const items = [
 const current = (href: string) => (href !== '/' && (path === href || path.startsWith(href + '/')) ? 'page' : undefined);
 ---
 <header class="w">
-  <a class="brand" href="/" aria-label={`${site.name}, home`}>
-    <picture>
-      <source srcset="/brand/cds-logo-dark.png" media="(prefers-color-scheme: dark)">
-      <img src="/brand/cds-logo.png" alt="" width="93" height="44">
-    </picture>
-    <span class="mono unit">LMU KLINIKUM<br>RADIOLOGY</span>
-  </a>
+  <div class="brand">
+    <a href="/" aria-label={`${site.name}, home`}>
+      <picture>
+        <source srcset="/brand/cds-logo-dark.png" media="(prefers-color-scheme: dark)">
+        <img src="/brand/cds-logo.png" alt="" width="93" height="44">
+      </picture>
+    </a>
+    <a class="mono unit" href={site.unit_url} aria-label="Department of Radiology, LMU University Hospital Munich">LMU KLINIKUM<br>RADIOLOGY</a>
+  </div>
   <nav aria-label="Main">
     {items.map((i) => <a href={i.href} aria-current={current(i.href)}>{i.label}</a>)}
     <a class="j" href="/join" aria-current={current('/join')}>Join us</a>
@@ -27,6 +29,7 @@ const current = (href: string) => (href !== '/' && (path === href || path.starts
   /* Logo: design/brand/cds-logo-black-teal.png, scaled to public/brand/ (light and dark versions). */
   .brand { gap: 16px; }
   img { display: block; height: 44px; width: auto; }
-  .unit { color: var(--mute); font-size: 11px; line-height: 1.35; padding-left: 16px; border-left: 1px solid var(--rule); }
+  .unit { color: var(--mute); font-size: 11px; line-height: 1.35; padding-left: 16px; border-left: 1px solid var(--rule); text-decoration: none; }
+  .unit:hover { color: var(--g); }
   @media (max-width: 420px) { img { height: 38px; } }
 </style>
