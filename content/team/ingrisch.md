@@ -16,6 +16,7 @@ Professor of Clinical Data Science in Radiology at LMU University Hospital Munic
 
 - **Since 2022.** Professor (W2, tenure track) of Clinical Data Science in Radiology, LMU University Hospital Munich.
 - **2020.** Habilitation in experimental radiology, LMU Munich.
+- **2019–2022.** Acting professor (Vertretungsprofessur) of Clinical Data Science in Radiology, LMU University Hospital Munich.
 - **Since 2012.** Medical physics expert, Department of Radiology, LMU University Hospital Munich.
 - **2012.** Doctorate on the quantification of cerebral haemodynamics with dynamic contrast-enhanced MRI.
 - Studies in physics at LMU Munich and the University of Bayreuth.
