@@ -42,6 +42,9 @@ const openNow = [
     <p class="mono k rv">{kicker.map((part, i) => <>{i > 0 && <a href={site.unit_url}>{DEPT}</a>}{part}</>)}</p>
     <h1 class="rv">{site.hero}</h1>
     <p class="lead rv">{site.lead}</p>
+    {site.position && (
+      <p class="pos rv">{site.position.text} <a href={site.position.url}>{site.position.link_label} <span aria-hidden="true">→</span></a></p>
+    )}
     {openNow.length > 0 && (
       <div class="now rv">
         <span class="mono">Open now</span>
@@ -95,6 +98,9 @@ const openNow = [
   .hero .k a:hover { text-decoration-color: currentColor; }
   .hero h1 { margin: 0; font-size: clamp(32px, 4.4vw, 54px); line-height: 1.08; letter-spacing: -.03em; font-weight: 500; max-width: 820px; text-wrap: balance; }
   .hero .lead { margin: 24px 0 0; font-size: clamp(17px, 1.6vw, 20px); color: var(--mute); max-width: 640px; }
+  .pos { margin: 18px 0 0; font-size: 16px; color: var(--mute); max-width: 640px; padding-left: 16px; border-left: 2px solid var(--g); }
+  .pos a { color: var(--g); text-decoration: none; }
+  .pos a:hover { text-decoration: underline; }
   .now { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 20px; margin-top: 28px; padding: 14px 0; border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); max-width: 820px; }
   .now > .mono { color: var(--g); text-transform: uppercase; }
   .now ul { display: flex; flex-wrap: wrap; gap: 6px 28px; margin: 0; padding: 0; list-style: none; }

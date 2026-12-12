@@ -27,6 +27,12 @@ Knowing where a model fails serves two purposes.
 
 We work with custom models that detect intracranial haemorrhage on CT. The ground truth comes from the radiology reports: language models extract it from the report text. Comparing predictions with this ground truth across many examinations shows where the errors concentrate.
 
+## Where this leads
+
+The aim is to monitor AI models in clinical operation. A model in routine use needs surveillance: its errors must be detected and corrected, its performance must be watched for drift as patients, scanners and protocols change, and the feedback of radiologists must flow back into it. Most hospitals cannot do this today, and it is one reason why technically mature models rarely reach routine care ([Lancet Digital Health 2026](https://doi.org/10.1016/j.landig.2026.100979)). Knowing where and why a model fails is the first step. In operation, the same comparison with ground truth from the reports could run on every new examination.
+
+<!-- claims bank ID used above: F10 (vision, no monitoring results yet) -->
+
 ## Status
 
 Active.

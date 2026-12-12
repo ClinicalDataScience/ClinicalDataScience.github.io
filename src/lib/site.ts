@@ -13,6 +13,8 @@ const schema = z.object({
   kicker: z.string(),
   hero: z.string(),
   lead: z.string(),
+  // Optional position line under the lead: one or two sentences and a link to the paper that argues them.
+  position: z.object({ text: z.string(), link_label: z.string(), url: z.string().url() }).optional(),
   hero_figure: z.enum(FIGURE_NAMES as [string, ...string[]]).nullable(),
   links: z.object({
     github: z.string().url().nullable().optional(),

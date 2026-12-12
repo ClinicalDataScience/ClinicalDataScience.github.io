@@ -33,7 +33,9 @@ Everything we build here runs locally: AI models on premises, storage on premise
 
 ## How we evaluate
 
-A draft is compared with the source data. Unsupported statements are counted as a safety endpoint of their own. The question that matters in the end is prospective: does the assistant change how a tumour board is prepared? That study has not been done yet.
+A draft is compared with the source data. Unsupported statements are counted as a safety endpoint of their own. The question that matters in the end is prospective: does the assistant change how a tumour board is prepared? Technical metrics and reader studies are necessary, but they do not show whether AI changes decisions, workflows or outcomes for patients ([Lancet Digital Health 2026](https://doi.org/10.1016/j.landig.2026.100979)). That study has not been done yet.
+
+<!-- claims bank ID used above: F8 (Verified, 12 Dec 2026) -->
 
 ## Status
 

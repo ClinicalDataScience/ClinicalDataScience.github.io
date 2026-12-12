@@ -7,6 +7,14 @@ hero: Learning from the data hospitals already have.
 lead: >-
   We build and test AI on routine clinical data: images, reports and longitudinal
   patient records. The aim is evidence that holds in real care, not only on benchmarks.
+# Position line under the lead (claims bank F5, F6, F8; source: the Lancet Digital Health comment)
+position:
+  text: >-
+    In well-defined tasks, AI models are no longer the bottleneck. What decides whether they
+    reach patients is the hospital around them: data that flow between systems, models that run
+    inside the hospital, monitoring once they are in use, and evaluation by clinical impact.
+  link_label: The architectural gap in clinical AI, Lancet Digital Health 2026
+  url: https://doi.org/10.1016/j.landig.2026.100979
 hero_figure: evidence
 links:
   github: https://github.com/ClinicalDataScience

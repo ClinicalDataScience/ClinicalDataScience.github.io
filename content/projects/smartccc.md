@@ -12,7 +12,7 @@ partners:
   - CCC IT team
 links:
   code: https://github.com/ClinicalDataScience
-key_papers: []        # BibTeX keys; the paper describing the resource is in preparation
+key_papers: [ingrischArchitecturalGapClinical2026]   # position paper; the paper describing the resource is in preparation
 figure: timelines
 ---
 The interoperable, semantic data platform of the Munich Comprehensive Cancer Centre. It brings routine oncology records of more than 60,000 cancer patients into one queryable resource, most of them linked to imaging and radiology reports. All data stay inside the hospital.
@@ -22,6 +22,10 @@ The interoperable, semantic data platform of the Munich Comprehensive Cancer Cen
 A cancer diagnosis is followed by months or years of imaging, pathology, laboratory tests and therapy. Each step is documented in a different system and a different format. The information needed for a decision, or for a research question, is rarely available in one piece.
 
 We use routine care data by design: it covers the patients that trials exclude, at a scale and speed no prospective cohort can match. Our goal is real-world evidence: reliable answers to clinical questions that randomised trials cannot or will not address. Results of clinical trials do not always hold up in clinical care. With routine care data, the effect of a treatment can be evaluated in the patients who actually receive it.
+
+The same foundation decides whether AI reaches patients. In well-defined tasks, AI models now produce output that clinicians rate as useful and reliable, yet they are rarely used in routine care. The limit is not the model but the hospital around it: data that do not flow between systems, no control over where a model runs, no way to monitor it once it is in use ([Lancet Digital Health 2026](https://doi.org/10.1016/j.landig.2026.100979)). A comprehensive cancer centre is a good place to close this gap. Its workflows are coordinated, its data are multimodal, and its governance is established, so the effect of AI on care can be tested before wider use. smartCCC provides what this requires: interoperable FHIR data, AI that runs on site, and governance by the CCC.
+
+<!-- claims bank IDs used above: F5, F6, F9 (Verified, 12 Dec 2026); "AI on site" = A1 (To verify) -->
 
 ## What it is
 
