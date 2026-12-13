@@ -3,7 +3,7 @@ type: Master's thesis
 project: AI-BAY-HEALTH
 title: CT and report embeddings for survival prediction in lung cancer
 status: open
-tags: [6 months, Python · PyTorch, Survival analysis, Co-supervision TUM]
+tags: [6 months, Python · PyTorch, Survival analysis, Co-supervision LMU or TUM]
 pdf: /files/msc-thesis-ct-report-embeddings.pdf
 apply: 'mailto (group leader), subject "MSc thesis: CT and report embeddings"'
 ---
@@ -24,4 +24,4 @@ The Bavarian AI Foundation Model Initiative (AI-BAY-HEALTH) trains encoders for 
 A computer science or data science MSc student with solid Python and PyTorch, interest in multimodal representation learning and willingness to learn survival analysis. Reading German helps.
 
 ## Supervision
-Michael Ingrisch (Clinical Data Science, LMU Klinikum), with co-supervision and examination at TUM Informatics.
+Michael Ingrisch (Clinical Data Science, LMU Klinikum). The thesis also needs a co-supervisor and examiner in informatics, at LMU or TUM. If you are interested, get in touch, and we will find a suitable supervisor together.
