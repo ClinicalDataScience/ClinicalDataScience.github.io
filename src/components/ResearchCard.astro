@@ -19,7 +19,7 @@ const label = paper ? `Key paper · ${paper.venue} ${paper.year}` : d.key_paper 
   {label && (
     <div class="kp">
       <span class="mono">{label}</span>
-      {paper && (paper.href ? <a href={paper.href}>{paper.title}</a> : <span>{paper.title}</span>)}
+      {paper && (paper.href ? <a href={paper.href} target="_blank" rel="noopener">{paper.title}</a> : <span>{paper.title}</span>)}
     </div>
   )}
 </article>
